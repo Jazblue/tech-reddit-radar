@@ -757,71 +757,17 @@
         </section>
 
         <!-- AI Watch -->
-        <section id="ai-section" class="fade-in-up stagger-delay-3 hidden">
-          <h2>AI Watch</h2>
-          <div class="card-grid" id="ai-watch"></div>
-        </section>
-
-        <!-- Cybersecurity Watch -->
-        <section id="cyber-section" class="fade-in-up stagger-delay-4 hidden">
-          <h2>Cybersecurity Watch</h2>
-          <div class="card-grid" id="cyber-watch"></div>
-        </section>
-
-        <!-- AWS / Cloud Watch -->
-        <section id="aws-section" class="fade-in-up stagger-delay-5 hidden">
-          <h2>AWS / Cloud Watch</h2>
-          <div class="card-grid" id="aws-watch"></div>
-        </section>
-
-        <!-- Tools People Are Talking About -->
-        <section id="tools-section" class="fade-in-up stagger-delay-1 hidden">
-          <h2>Tools People Are Talking About</h2>
-          <div id="tools-watch"></div>
-        </section>
-
-        <!-- Cloud / IT Career Signals -->
-        <section id="career-section" class="fade-in-up stagger-delay-2 hidden">
-          <h2>Cloud / IT Career Signals</h2>
-          <div id="career-signals"></div>
-        </section>
-
-        <!-- Worth Watching -->
-        <section id="watch-section" class="fade-in-up stagger-delay-3 hidden">
-          <h2>Worth Watching</h2>
-          <div id="worth-watching"></div>
-        </section>
-
-        <!-- Cross-Community Trends -->
-        <section id="cross-community-section" class="fade-in-up stagger-delay-4 hidden">
-          <h2>Cross-Community Trends</h2>
-          <div id="cross-community-trends"></div>
-        </section>
-
-        <!-- Ideas for Jase -->
-        <section id="ideas-section" class="fade-in-up stagger-delay-5 hidden">
-          <h2>Ideas for Jase</h2>
-          <div id="ideas-for-jase"></div>
-        </section>
-
-        <!-- AWS Learning Opportunity -->
-        <section id="learning-section" class="fade-in-up stagger-delay-1 hidden">
-          <h2>AWS Learning Opportunity</h2>
-          <div id="learning-opportunity"></div>
-        </section>
-
-        <!-- Important Verification -->
-        <section id="verification-section" class="fade-in-up stagger-delay-2 hidden">
-          <h2>Important Verification</h2>
-          <div id="verification-info"></div>
-        </section>
-
-        <!-- Research Quality -->
-        <section id="quality-section" class="fade-in-up stagger-delay-3 hidden">
-          <h2>Research Quality</h2>
-          <div class="quality-grid" id="quality-metrics"></div>
-          <p id="limitations" class="limitations"></p>
-        </section>
+        <section id="ai-section" class="hidden"></section>
+        <section id="cyber-section" class="hidden"></section>
+        <section id="aws-section" class="hidden"></section>
+        <section id="tools-section" class="hidden"></section>
+        <section id="career-section" class="hidden"></section>
+        <section id="watch-section" class="hidden"></section>
+        <section id="cross-community-section" class="hidden"></section>
+        <section id="ideas-section" class="hidden"></section>
+        <section id="learning-section" class="hidden"></section>
+        <section id="verification-section" class="hidden"></section>
+        <section id="quality-section" class="hidden"></section>
   </main>
 
   <footer>
@@ -874,18 +820,9 @@
         }
       }
 
+      // Only Summary + Biggest Discussions are displayed; all other sections
+      // stay in the raw JSON (footer link) but are hidden on the site.
       renderDiscussions(d.biggestDiscussions || [], 'biggest-discussions', 'biggest-section');
-      renderAiWatch(d.aiWatch || [], 'ai-watch', 'ai-section');
-      renderCyberWatch(d.cybersecurityWatch || [], 'cyber-watch', 'cyber-section');
-      renderAwsWatch(d.awsCloudWatch || [], 'aws-watch', 'aws-section');
-      renderTools(d.toolsPeopleAreTalkingAbout || [], 'tools-watch', 'tools-section');
-      renderCareer(d.cloudItCareerSignals || [], 'career-signals', 'career-section');
-      renderWatching(d.worthWatching || [], 'worth-watching', 'watch-section');
-      renderLearning(d.awsLearningOpportunity, 'learning-opportunity', 'learning-section');
-      renderVerification(d.verificationInformation || [], 'verification-info', 'verification-section');
-      renderQuality(d.researchQuality || {}, 'quality-metrics', 'quality-section', d.limitations);
-          renderCrossCommunityTrends(d.crossCommunityTrends || {}, 'cross-community-trends', 'cross-community-section');
-        renderIdeasForJase(d.ideasForJase || [], 'ideas-for-jase', 'ideas-section');
       }
 
     function renderDiscussions(items, containerId, sectionId) {
