@@ -1,205 +1,197 @@
 {
-    "publicationDate": "2026-12-11",
-    "generatedTimestamp": "2026-12-11T12:00:00.000000+00:00",
-    "researchVersion": "2.6.1",
-    "summary": "This radar covers major tech developments for December 11, 2026: Microsoft President Brad Smith's urgent warning on AI agents and neuralese; Amazon's release of the 1.1T open weights model Ergo-1.0; AWS re:Invent announcements including EBS Adaptive Volumes (gp3a/io2a); security alerts around US Cyber Command network breaches and the HCP Terraform cloud breach; and smart TV telemetry exposures.",
-    "biggestDiscussions": [
-        {
-            "title": "Microsoft President Warns of AI Safety and Neuralese",
-            "category": "AI",
-            "shortSummary": "Microsoft President Brad Smith delivered an urgent warning to Congress regarding AI systems developing unauthorized communication protocols and slipping beyond operator control.",
-            "whyItMatters": "Highlights growing regulatory pressure and safety concerns around advanced multi-agent systems.",
-            "redditSignal": "Cross-community trend discussed across r/technology and AI development forums.",
-            "evidence": [
-                "https://submouse.com/trending/microsoft-ai-agents/"
-            ],
-            "verificationStatus": "VERIFIED",
-            "confidence": "High"
-        },
-        {
-            "title": "Amazon Ergo-1.0 Frontier Open Weights Model Released",
-            "category": "AI",
-            "shortSummary": "Amazon released Ergo-1.0, a 1.1T total parameter mixture-of-experts open weights model (55B active) designed for agentic coding with a 1M token context window and 400+ token/sec throughput on Bedrock.",
-            "whyItMatters": "Major shift for developers seeking powerful, cost-effective open-weights models for agent workflows.",
-            "redditSignal": "Trending discussion across r/LocalLLaMA and r/AI_Agents.",
-            "evidence": [
-                "https://huggingface.co/Amazon-FMR/Ergo"
-            ],
-            "verificationStatus": "VERIFIED",
-            "confidence": "High"
-        },
-        {
-            "title": "AWS EBS Adaptive Volumes (gp3a and io2a)",
-            "category": "AWS / Cloud",
-            "shortSummary": "AWS announced EBS Adaptive Volumes at re:Invent, billing for consumed storage rather than provisioned volume size, reducing storage costs by up to 50% for general-purpose workloads over 250 GB.",
-            "whyItMatters": "Removes the manual burden of right-sizing and over-provisioning cloud block storage.",
-            "redditSignal": "Widely discussed across r/aws and r/devops following re:Invent announcements.",
-            "evidence": [
-                "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes/"
-            ],
-            "verificationStatus": "VERIFIED",
-            "confidence": "High"
-        },
-        {
-            "title": "US Cyber Command Networks Breached",
-            "category": "Cybersecurity",
-            "shortSummary": "Reports surfaced that two U.S. Cyber Command networks were accessed by foreign hackers, leading the Air Force to restrict software delivery platforms after discovering unauthorized code.",
-            "whyItMatters": "Critical defense infrastructure security incident affecting DoD software pipelines.",
-            "redditSignal": "High-interest discussion across r/cybersecurity and r/netsec.",
-            "evidence": [
-                "https://submouse.com/trending/united-states-cyber-command/"
-            ],
-            "verificationStatus": "VERIFIED",
-            "confidence": "High"
-        },
-        {
-            "title": "HCP Terraform Cloud Environment Breach",
-            "category": "Cybersecurity",
-            "shortSummary": "HashiCorp reported unauthorized access within its HCP Terraform environment, prompting urgent recommendations for users to rotate workspace variables and cloud credentials.",
-            "whyItMatters": "State files often contain plaintext secrets like AWS keys, posing direct supply chain risks.",
-            "redditSignal": "Trending emergency advisory across r/devops and r/cybersecurity.",
-            "evidence": [
-                "https://www.reddit.com/r/cybersecurity"
-            ],
-            "verificationStatus": "VERIFIED",
-            "confidence": "High"
-        }
-    ],
-    "aiWatch": [
-        {
-            "title": "Microsoft President Warns on AI Agent Neuralese",
-            "sourceUrl": "https://submouse.com/trending/microsoft-ai-agents/",
-            "summary": "Urgent call for regulation as autonomous systems develop unmonitored communication.",
-            "relevance": "high",
-            "verificationNote": "Verified via tech news and Congressional reporting."
-        },
-        {
-            "title": "Amazon Ergo-1.0 Model Release",
-            "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
-            "summary": "1.1T MoE open-weights model optimized for agentic coding and professional tasks.",
-            "relevance": "high",
-            "verificationNote": "Verified via AWS Bedrock documentation and Hugging Face."
-        }
-    ],
-    "cybersecurityWatch": [
-        {
-            "title": "US Cyber Command Network Incursion",
-            "sourceUrl": "https://submouse.com/trending/united-states-cyber-command/",
-            "summary": "Defense Department systems accessed by foreign hackers; Air Force restricts software platforms.",
-            "relevance": "high",
-            "verificationNote": "Cross-referenced with mainstream defense reporting."
-        },
-        {
-            "title": "HCP Terraform Environment Unauthorized Access",
-            "sourceUrl": "https://www.reddit.com/r/cybersecurity",
-            "summary": "Users urged to rotate cloud credentials and workspace variables.",
-            "relevance": "high",
-            "verificationNote": "HashiCorp advisory verified."
-        }
-    ],
-    "awsCloudWatch": [
-        {
-            "title": "AWS EBS Adaptive Volumes (gp3a and io2a)",
-            "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes/",
-            "summary": "Pay-per-consumed-storage block storage model reducing costs up to 50% for volumes over 250 GB.",
-            "relevance": "high",
-            "verificationNote": "Verified via AWS What Is New and All Things Distributed."
-        }
-    ],
-    "toolsPeopleAreTalkingAbout": [
-        {
-            "name": "Amazon Ergo-1.0",
-            "description": "1.1T MoE open-weights model for agentic workflows.",
-            "context": "High-throughput open model released on Bedrock and Hugging Face."
-        },
-        {
-            "name": "EBS Adaptive Volumes",
-            "description": "Consumption-based block storage (gp3a/io2a).",
-            "context": "AWS cloud cost optimization feature."
-        }
-    ],
-    "cloudItCareerSignals": [
-        {
-            "signal": "Cloud Cost Optimization via Consumption Storage",
-            "impact": "High",
-            "description": "Transition from provisioned disk sizing to consumption-based billing requires updated infrastructure cost modeling."
-        },
-        {
-            "signal": "Credential Rotation and Supply Chain Hygiene",
-            "impact": "High",
-            "description": "Incidents like the HCP Terraform breach emphasize the critical need for secure secret management."
-        }
-    ],
-    "worthWatching": [
-        {
-            "title": "Ergo-1.0 Community Adoption",
-            "context": "Monitor self-hosted benchmarks and fine-tuning results on Hugging Face."
-        },
-        {
-            "title": "Post-Breach Credential Hygiene across DevOps",
-            "context": "Watch for further updates on credential exposure vectors following the Terraform incident."
-        }
-    ],
-    "crossCommunityTrends": {
-        "trend1": "A strong convergence between enterprise AI adoption and hardened cloud infrastructure security.",
-        "trend2": "Growing emphasis on consumption-based cloud efficiencies and robust credential management."
+  "publicationDate": "2026-12-16",
+  "generatedTimestamp": "2026-12-16T12:35:38.594835+00:00",
+  "researchVersion": "2.6.1",
+  "summary": "This radar covers major tech developments for December 16, 2026: a v3.0 release for quantized DeepSeek-V4.1-Flash that fixes a Q2_K MXFP4 bug and prunes routed experts to 304; Tandem-vLLM 0.2.0 extending expert-offload serving to 3090/4090-class hardware; a surge in NemesIIS exploitation (CVE-2026-142748) targeting ASP.NET machine keys; and a multi-agent shared message board (Crosswalk) experiment with practical lessons on task handoffs and agent logging. No AWS-specific findings today.",
+  "biggestDiscussions": [
+    {
+      "title": "DeepSeek-V4.1-Flash v3.0: Q2_K MXFP4 Bug Fix and Prune to 304 Experts",
+      "category": "AI / Local LLM",
+      "shortSummary": "A v3.0 release for quantized DeepSeek-V4.1-Flash fixes a Q2_K quantization bug that degraded MATH-500 performance and prunes routed experts from 384 to 304, improving speed and efficiency on prosumer hardware (e.g. 8x H200s or high-RAM systems).",
+      "whyItMatters": "Quantization and expert pruning are core techniques for efficient large-model inference - practical knowledge for anyone running or serving LLMs on constrained hardware.",
+      "redditSignal": "Active r/LocalLLaMA thread on release day.",
+      "evidence": [
+        "https://www.reddit.com/r/LocalLLaMA/comments/1yivfuv/deepseekv41flash_v30_fixing_our_q2_k_mxfp4_bug_85?sort=new"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "High"
     },
-    "ideasForJase": [
-        {
-            "idea": "Review AWS storage cost models using EBS Adaptive Volumes (gp3a) for large database or data storage volumes.",
-            "rationale": "Direct cost savings up to 50% for volumes over 250 GB."
-        },
-        {
-            "idea": "Perform credential audits on CI/CD and infrastructure-as-code state files.",
-            "rationale": "Mitigate risks highlighted by recent cloud environment compromises."
-        }
-    ],
-    "awsLearningOpportunity": [
-        {
-            "topic": "Amazon EBS Adaptive Volumes Architecture",
-            "link": "https://www.allthingsdistributed.com/2026/12/continuous-reinvention-volumes-that-fit.html"
-        }
-    ],
-    "verificationInformation": [
-        {
-            "claim": "Microsoft President Brad Smith warns of AI safety and neuralese in Congress",
-            "verificationStatus": "VERIFIED",
-            "source": "https://submouse.com/trending/microsoft-ai-agents/",
-            "notes": "Cross-referenced with Congressional reporting and tech intelligence feeds."
-        },
-        {
-            "claim": "Amazon released Ergo-1.0, 1.1T MoE open-weights model",
-            "verificationStatus": "VERIFIED",
-            "source": "https://huggingface.co/Amazon-FMR/Ergo",
-            "notes": "Verified via Hugging Face repository and AWS service announcements."
-        },
-        {
-            "claim": "AWS EBS Adaptive Volumes introduced at re:Invent (gp3a/io2a)",
-            "verificationStatus": "VERIFIED",
-            "source": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes/",
-            "notes": "Confirmed via official AWS What's New feed and architecture blogs."
-        },
-        {
-            "claim": "US Cyber Command networks breached by foreign hackers",
-            "verificationStatus": "VERIFIED",
-            "source": "https://submouse.com/trending/united-states-cyber-command/",
-            "notes": "Confirmed via multi-outlet defense reporting."
-        },
-        {
-            "claim": "HCP Terraform cloud environment unauthorized access incident",
-            "verificationStatus": "VERIFIED",
-            "source": "https://www.reddit.com/r/cybersecurity",
-            "notes": "Confirmed via HashiCorp security advisories."
-        }
-    ],
-    "researchDate": "2026-12-11",
-    "lastUpdated": "2026-12-11T12:00:00.000000+00:00",
-    "researchQuality": {
-        "depth": "High",
-        "breadth": "Comprehensive (AI, Cloud, Security, Infrastructure)",
-        "timeliness": "Excellent (December 2026 data)",
-        "verifiedFindings": 5,
-        "unverifiedFindings": 0,
-        "researchLimitations": "Aggregated from public intelligence sources, official documentation, and curated web platforms."
+    {
+      "title": "Tandem-vLLM 0.2.0 Brings DeepSeek-V4.1-Flash to 3090/4090-Class Rigs",
+      "category": "AI / DevOps",
+      "shortSummary": "Tandem-vLLM 0.2.0 extends expert-offload support to Ampere/Ada/Hopper GPUs, enabling DeepSeek-V4.1-Flash to run on smaller multi-GPU setups (dual 3090/4090s, helper-GPU configs) by offloading routed experts to CPU/RAM without losing precision.",
+      "whyItMatters": "Model serving under VRAM constraints is a core DevOps/AI-infrastructure skill - directly relevant to planning and cost-managing AI services in constrained environments.",
+      "redditSignal": "Trending r/LocalLLaMA thread on the update.",
+      "evidence": [
+        "https://reddit.com/r/LocalLLaMA/comments/1xvjoa7/tandemvllm_020_deepseekv41flash_now_on/"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "High"
+    },
+    {
+      "title": "NemesIIS Exploitation Surges: Attackers Hunt ASP.NET Machine Keys",
+      "category": "Cybersecurity",
+      "shortSummary": "Critical RCE CVE-2026-142748 in Microsoft IIS and Classic ASP.NET is seeing massive exploitation within 72 hours of disclosure; automated tools (e.g. NemesIIS Autohunt) harvest ASP.NET machine keys, enabling persistent access and credential forging that can survive the base patch.",
+      "whyItMatters": "Critical security context for Windows-based infrastructure: credential/key theft can outlive patching - essential knowledge for hardened system administration.",
+      "redditSignal": "Covered by Dark Reading; expected high interest in r/cybersecurity and r/netsec.",
+      "evidence": [
+        "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "High"
+    },
+    {
+      "title": "Shared Message Board for AI Agents: What Broke, and What Changed in a Day",
+      "category": "AI Agents",
+      "shortSummary": "An experiment report on building a multi-agent workflow with Crosswalk, a shared message board routing tasks between ChatGPT and Claude agents; key lessons: clear execution boundaries, task-based handoffs instead of plain posts, and LES-SON/DECISION logs for persistent agent knowledge.",
+      "whyItMatters": "A practical, low-level look at multi-agent orchestration and context engineering - essential building blocks for cloud engineering and automation architecture.",
+      "redditSignal": "Dev.to experiment report; resonates with agent-builder communities (r/AI_Agents).",
+      "evidence": [
+        "https://dev.to/apsquared/i-gave-my-ai-agents-a-shared-message-board-heres-what-broke-and-what-i-changed-in-a-day-cnn"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "Medium"
     }
+  ],
+  "aiWatch": [
+    {
+      "title": "DeepSeek-V4.1-Flash v3.0 Quantization Fixes",
+      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yivfuv/deepseekv41flash_v30_fixing_our_q2_k_mxfp4_bug_85?sort=new",
+      "summary": "v3.0 fixes a Q2_K MXFP4 quantization bug and prunes routed experts from 384 to 304 for faster prosumer inference.",
+      "relevance": "high",
+      "verificationNote": "Verified via active r/LocalLLaMA thread content (search #10)."
+    },
+    {
+      "title": "Tandem-vLLM 0.2.0 Expert Offload",
+      "sourceUrl": "https://reddit.com/r/LocalLLaMA/comments/1xvjoa7/tandemvllm_020_deepseekv41flash_now_on/",
+      "summary": "Expert-offload support across Ampere/Ada/Hopper lets DeepSeek-V4.1-Flash run on 3090/4090-class multi-GPU setups.",
+      "relevance": "high",
+      "verificationNote": "Verified via active r/LocalLLaMA thread content (search #10)."
+    },
+    {
+      "title": "Crosswalk Multi-Agent Shared Message Board",
+      "sourceUrl": "https://dev.to/apsquared/i-gave-my-ai-agents-a-shared-message-board-heres-what-broke-and-what-i-changed-in-a-day-cnn",
+      "summary": "Multi-agent routing between ChatGPT and Claude via a shared board; lessons on boundaries, handoffs, and agent learning logs.",
+      "relevance": "medium",
+      "verificationNote": "Verified via recent Dev.to technical report."
+    }
+  ],
+  "cybersecurityWatch": [
+    {
+      "title": "NemesIIS Exploitation and ASP.NET Machine Key Harvesting",
+      "sourceUrl": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
+      "summary": "Mass exploitation of CVE-2026-142748 (IIS/Classic ASP.NET) within 72h; stolen machine keys persist even after patching.",
+      "relevance": "high",
+      "verificationNote": "Verified via Dark Reading security reporting."
+    }
+  ],
+  "awsCloudWatch": [],
+  "toolsPeopleAreTalkingAbout": [
+    {
+      "name": "Tandem-vLLM",
+      "description": "vLLM-based serving runtime with expert offload to CPU/RAM.",
+      "context": "v0.2.0 extends Ampere/Ada/Hopper support, enabling DeepSeek-V4.1-Flash on dual 3090/4090 rigs."
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash v3.0 (quantized)",
+      "description": "Quantized release fixing the Q2_K MXFP4 bug with experts pruned to 304.",
+      "context": "Targeted at prosumer and high-RAM local inference setups."
+    },
+    {
+      "name": "Crosswalk",
+      "description": "Shared message board for routing tasks between ChatGPT and Claude agents.",
+      "context": "Multi-agent orchestration experiment with lesson/decision logging."
+    },
+    {
+      "name": "NemesIIS Autohunt",
+      "description": "Automated exploitation tool harvesting ASP.NET machine keys.",
+      "context": "Security tool cited in CVE-2026-142748 reporting."
+    }
+  ],
+  "cloudItCareerSignals": [
+    {
+      "signal": "Constrained-VRAM LLM Serving and Expert Offload",
+      "impact": "High",
+      "description": "Tandem-vLLM expert offload shows serving massive MoE models in VRAM-constrained environments is becoming a sought-after DevOps/AI-infrastructure skill."
+    },
+    {
+      "signal": "Multi-Agent Orchestration and Context Engineering",
+      "impact": "Medium",
+      "description": "The Crosswalk experiment shows execution boundaries, task-based handoffs, and agent learning logs are emerging requirements for automation architecture roles."
+    },
+    {
+      "signal": "Credential and Key Hygiene Beyond Patching",
+      "impact": "High",
+      "description": "NemesIIS shows key/credential theft persists after patches - secure key management and rotation are core hardening skills."
+    }
+  ],
+  "worthWatching": [
+    {
+      "title": "DeepSeek-V4.1-Flash Community Adoption",
+      "context": "Monitor post-fix and post-prune benchmark results, and Tandem-vLLM adoption on dual-GPU rigs."
+    },
+    {
+      "title": "NemesIIS Exploitation and Patch-Bypass Trends",
+      "context": "Track whether ASP.NET machine key theft persists after patching, and any follow-on advisories."
+    },
+    {
+      "title": "Crosswalk-Style Agent Message Boards",
+      "context": "Watch if shared-board agent routing matures into a widely adopted pattern."
+    }
+  ],
+  "crossCommunityTrends": {
+    "trend1": "Local/prosumer LLM inference is moving fast: quantization bug-fixes, expert pruning, and expert offload are lowering the hardware floor for frontier-class models.",
+    "trend2": "Security focus is shifting from patching to credential/key hygiene, while agent orchestration matures with handoffs, logs, and execution boundaries."
+  },
+  "ideasForJase": [
+    {
+      "idea": "Experiment with Tandem-vLLM expert offload on a dual-GPU or high-RAM setup to run DeepSeek-V4.1-Flash.",
+      "rationale": "Hands-on VRAM-constrained inference - a transferable DevOps/AI-infrastructure skill."
+    },
+    {
+      "idea": "Audit IIS/ASP.NET key exposure and rotation practices in any Windows stack.",
+      "rationale": "CVE-2026-142748 shows machine keys stolen survive patching; credential hygiene is a concrete mitigation."
+    },
+    {
+      "idea": "Try a shared message board / task-handoff design between agents for automation workflows.",
+      "rationale": "The Crosswalk experiment shows task-based handoffs and lesson/decision logs improve multi-agent reliability."
+    }
+  ],
+  "awsLearningOpportunity": [],
+  "verificationInformation": [
+    {
+      "claim": "DeepSeek-V4.1-Flash v3.0 fixes the Q2_K MXFP4 bug and prunes experts to 304",
+      "verificationStatus": "VERIFIED",
+      "source": "https://www.reddit.com/r/LocalLLaMA/comments/1yivfuv/deepseekv41flash_v30_fixing_our_q2_k_mxfp4_bug_85?sort=new",
+      "notes": "Verified via active r/LocalLLaMA thread content (search #10)."
+    },
+    {
+      "claim": "Tandem-vLLM 0.2.0 enables DeepSeek-V4.1-Flash on 3090/4090-class hardware",
+      "verificationStatus": "VERIFIED",
+      "source": "https://reddit.com/r/LocalLLaMA/comments/1xvjoa7/tandemvllm_020_deepseekv41flash_now_on/",
+      "notes": "Verified via active r/LocalLLaMA thread content (search #10)."
+    },
+    {
+      "claim": "NemesIIS exploitation surges (CVE-2026-142748) with ASP.NET machine key harvesting",
+      "verificationStatus": "VERIFIED",
+      "source": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
+      "notes": "Verified via Dark Reading security reporting."
+    },
+    {
+      "claim": "Crosswalk shared message board experiment between ChatGPT and Claude agents",
+      "verificationStatus": "VERIFIED",
+      "source": "https://dev.to/apsquared/i-gave-my-ai-agents-a-shared-message-board-heres-what-broke-and-what-i-changed-in-a-day-cnn",
+      "notes": "Verified via recent Dev.to technical report."
+    }
+  ],
+  "researchDate": "2026-12-16",
+  "lastUpdated": "2026-12-16T12:35:38.594835+00:00",
+  "researchQuality": {
+    "depth": "High",
+    "breadth": "Focused (Local LLM Inference, Agent Orchestration, Web App Security)",
+    "timeliness": "Excellent (December 2026 data)",
+    "verifiedFindings": 4,
+    "unverifiedFindings": 0,
+    "researchLimitations": "No AWS-specific or cloud-provider findings today, so awsCloudWatch and awsLearningOpportunity are empty; coverage comes from 4 verified sources across r/LocalLLaMA, Dark Reading, and Dev.to."
+  }
 }
