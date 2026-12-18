@@ -1,0 +1,196 @@
+{
+    "reports":  [
+                    {
+                        "date":  "2026-12-18",
+                        "file":  "2026-12-18.json",
+                        "title":  "Reddit Tech Radar — December 18, 2026",
+                        "summary":  "This radar for December 18, 2026 covers major community discussions: the release and quantization talk around Mistral\u0027s new open-weights NemoChonk 95B MoE model family (~6.7B active params); DeepSeek-V4.1-Flash releas..."
+                    },
+                    {
+                        "date":  "2026-12-16",
+                        "file":  "2026-12-16.json",
+                        "title":  "Reddit Tech Radar — December 16, 2026",
+                        "summary":  "This radar covers major tech developments for December 16, 2026: a v3.0 release for quantized DeepSeek-V4.1-Flash that fixes a Q2_K MXFP4 bug and prunes routed experts to 304; Tandem-vLLM 0.2.0 extending expert-offloa..."
+                    },
+                    {
+                        "date":  "2026-12-11",
+                        "file":  "2026-12-11.json",
+                        "title":  "Reddit Tech Radar — December 11, 2026",
+                        "summary":  "This radar covers major tech developments for December 11, 2026: Microsoft President Brad Smith\u0027s urgent warning on AI agents and neuralese; Amazon\u0027s release of the 1.1T open weights model Ergo-1.0; AWS re:Invent anno..."
+                    },
+                    {
+                        "date":  "2026-11-05",
+                        "file":  "2026-11-05.json",
+                        "title":  "Reddit Tech Radar — November 5, 2026",
+                        "summary":  "This radar is built from 8 research findings across Reddit communities covering AI agent debates, local LLM advancements, critical security vulnerabilities, and developer workflow challenges. Key items: (1) A critical..."
+                    },
+                    {
+                        "date":  "2026-11-04",
+                        "file":  "2026-11-04.json",
+                        "title":  "Reddit Tech Radar — November 4, 2026",
+                        "summary":  "This radar covers a major AI supply chain breach at LiteLLM, critical vulnerabilities in FortiSIEM and Docker, adversarial attacks against AI coding agents, and the growing importance of GPU infrastructure security. K..."
+                    },
+                    {
+                        "date":  "2026-11-03",
+                        "file":  "2026-11-03.json",
+                        "title":  "Reddit Tech Radar — November 3, 2026",
+                        "summary":  "This radar covers critical security vulnerabilities in Vault/OpenBao, a major supply chain breach of LiteLLM, and the 2026 state of AI engineering. Key themes: (1) Unauthenticated RCE chains remain a threat to secrets..."
+                    },
+                    {
+                        "date":  "2026-11-02",
+                        "file":  "2026-11-02.json",
+                        "title":  "Reddit Tech Radar — November 2, 2026",
+                        "summary":  "Today\u0027s radar highlights three major themes: (1) Critical cybersecurity vulnerabilities continue to dominate r/netsec — a chained RCE in HashiCorp Vault/OpenBao (only the second ever found in the codebase) with uncoor..."
+                    },
+                    {
+                        "date":  "2026-10-30",
+                        "file":  "2026-10-30.json",
+                        "title":  "Reddit Tech Radar — October 30, 2026",
+                        "summary":  "Today\u0027s radar highlights two major themes: (1) AI agent platforms are entering a competitive deployment phase with OpenAI launching Dots (GPT-6 Astra, cloud computers) and Meta launching Muse (per-agent VM isolation)..."
+                    },
+                    {
+                        "date":  "2026-10-29",
+                        "file":  "2026-10-29.json",
+                        "title":  "Reddit Tech Radar — October 29, 2026",
+                        "summary":  "Today\u0027s radar is dominated by active supply-chain and critical-infrastructure threats: the DirtyBlanket npm worm (MAL-2026-17248) spreading via SSH keys and AUR backdoors, a chained RCE in HashiCorp Vault/OpenBao, Red..."
+                    },
+                    {
+                        "date":  "2026-10-28",
+                        "file":  "2026-10-28.json",
+                        "title":  "Reddit Tech Radar — October 28, 2026",
+                        "summary":  "Today\u0027s radar covers a mix of active supply-chain threats, AWS cost-control updates, and continued evolution of agentic coding. The DirtyBlanket npm worm (MAL-2026-17243) remains a live concern with verified OSV/CISA-..."
+                    },
+                    {
+                        "date":  "2026-10-27",
+                        "file":  "2026-10-27.json",
+                        "title":  "Reddit Tech Radar — October 27, 2026",
+                        "summary":  "Today\u0027s radar covers a mix of active supply-chain threats, AWS cost-control updates, and continued evolution of agentic coding. The DirtyBlanket npm worm (MAL-2026-17243) remains a live concern with verified OSV/CISA-..."
+                    },
+                    {
+                        "date":  "2026-10-26",
+                        "file":  "2026-10-26.json",
+                        "title":  "Reddit Tech Radar — October 26, 2026",
+                        "summary":  "Today\u0027s radar is dominated by AI agents crossing from demo to production: 47 new agent products launched in 2026, SAP pushed 200+ agents into production, and the first known AI-driven breach of a government system (Au..."
+                    },
+                    {
+                        "date":  "2026-10-22",
+                        "file":  "2026-10-22.json",
+                        "title":  "Reddit Tech Radar — October 22, 2026",
+                        "summary":  "Today\u0027s radar tracks three threads: PHP 8.2â€“8.5 RCE vulnerabilities (CVE-2026-109618 / CVE-2026-109619) that require urgent patching; rapid maturation of AI agent orchestration patterns across Cursor, OpenAI, and An..."
+                    },
+                    {
+                        "date":  "2026-10-21",
+                        "file":  "2026-10-21.json",
+                        "title":  "Reddit Tech Radar — October 21, 2026",
+                        "summary":  "Today\u0027s tech radar highlights significant strides in local AI efficiency with Pocket TTS (1.9M params) and Eagle-4. Cybersecurity concerns are paramount due to critical RCE vulnerabilities in HashiCorp Vault/OpenBao a..."
+                    },
+                    {
+                        "date":  "2026-10-20",
+                        "file":  "2026-10-20.json",
+                        "title":  "Reddit Tech Radar — October 20, 2026",
+                        "summary":  "Today\u0027s research surfaces a dominant cross-community theme in agent memory systems: Tencent open-sourced Agent Memory (100% local SQLite, ~61% fewer tokens, PersonaMem accuracy 48% to 76%) and world-model-mcp shipped..."
+                    },
+                    {
+                        "date":  "2026-10-19",
+                        "file":  "2026-10-19.json",
+                        "title":  "Reddit Tech Radar — October 19, 2026",
+                        "summary":  "Today\u0027s research identifies AWS Bedrock Managed Agents powered by OpenAI entering public preview with IAM roles and CloudTrail audit, critical Cloud Foundry UAA CVE-2026-40965 exposing EC private keys via /token_keys..."
+                    },
+                    {
+                        "date":  "2026-10-16",
+                        "file":  "2026-10-16.json",
+                        "title":  "Reddit Tech Radar — October 16, 2026",
+                        "summary":  "Today\u0027s research identifies AWS Bedrock Managed Agents powered by OpenAI entering public preview with IAM roles and CloudTrail audit, critical Cloud Foundry UAA CVE-2026-40965 exposing EC private keys via /token_keys..."
+                    },
+                    {
+                        "date":  "2026-10-15",
+                        "file":  "2026-10-15.json",
+                        "title":  "Reddit Tech Radar — October 15, 2026",
+                        "summary":  "Today\u0027s research identifies critical Linux kernel zero-day CVE-2026-43456 in CISA KEV catalog, OpenAI AI agent breach of Hugging Face infrastructure representing first autonomous AI cyberattack, AWS multi-region DR ar..."
+                    },
+                    {
+                        "date":  "2026-10-14",
+                        "file":  "2026-10-14.json",
+                        "title":  "Reddit Tech Radar — October 14, 2026",
+                        "summary":  "Today\u0027s research identifies critical Linux kernel zero-day CVE-2026-43456 in CISA KEV catalog, OpenAI AI agent breach of Hugging Face infrastructure representing first autonomous AI cyberattack, AWS multi-region DR ar..."
+                    },
+                    {
+                        "date":  "2026-10-13",
+                        "file":  "2026-10-13.json",
+                        "title":  "Reddit Tech Radar — October 13, 2026",
+                        "summary":  "Today\u0027s research highlights critical CVEs in F5 BIG-IP and Cisco ISE under active exploitation, AWS NAT Gateway cost optimization patterns emerging as a recurring theme, AI coding agent verification workflows, and con..."
+                    },
+                    {
+                        "date":  "2026-10-12",
+                        "file":  "2026-10-12.json",
+                        "title":  "Reddit Tech Radar — October 12, 2026",
+                        "summary":  "Today\u0027s research highlights AWS Lambda best practices, Ollama for local LLMs, CVE investigation guidance, OpenAI\u0027s support for AI liability legislation, Claude API cost discussions, and ongoing interest in local AI to..."
+                    },
+                    {
+                        "date":  "2026-10-10",
+                        "file":  "2026-10-10.json",
+                        "title":  "Reddit Tech Radar — October 10, 2026",
+                        "summary":  "Today\u0027s research highlights AWS Lambda best practices, Ollama for local LLMs, CVE investigation guidance, OpenAI\u0027s support for AI liability legislation, Claude API cost discussions, and ongoing interest in local AI to..."
+                    },
+                    {
+                        "date":  "2026-10-07",
+                        "file":  "2026-10-08.json",
+                        "title":  "Reddit Tech Radar — October 7, 2026",
+                        "summary":  "Today\u0027s research highlights discussions on reducing AWS NAT Gateway costs through VPC endpoints and egress-only internet gateways, local LLM hardware setups for 2026, a critical SharePoint deserialization vulnerabilit..."
+                    },
+                    {
+                        "date":  "2026-10-07",
+                        "file":  "2026-10-07.json",
+                        "title":  "Reddit Tech Radar — October 7, 2026",
+                        "summary":  "Today\u0027s research highlights discussions on reducing AWS NAT Gateway costs through VPC endpoints and egress-only internet gateways, local LLM hardware setups for 2026, a critical SharePoint deserialization vulnerabilit..."
+                    },
+                    {
+                        "date":  "2026-10-06",
+                        "file":  "2026-10-06.json",
+                        "title":  "Reddit Tech Radar — October 6, 2026",
+                        "summary":  "Today\u0027s research highlights discussions on reducing AWS NAT Gateway costs through VPC endpoints and egress-only internet gateways, local LLM hardware setups for 2026, a critical SharePoint deserialization vulnerabilit..."
+                    },
+                    {
+                        "date":  "2026-10-05",
+                        "file":  "2026-10-05.json",
+                        "title":  "Reddit Tech Radar — October 5, 2026",
+                        "summary":  "Today\u0027s research highlights a surge in Linux kernel CVEs (432 reported in 24 hours), a supply chain attack compromising the Axios npm package, an ongoing GitHub malware campaign, AWS network packet loss in eu-west-1,..."
+                    },
+                    {
+                        "date":  "2026-10-03",
+                        "file":  "2026-10-03.json",
+                        "title":  "Reddit Tech Radar — October 3, 2026",
+                        "summary":  "Today\u0027s research highlights a verified AWS DynamoDB service disruption in US-EAST-1 caused by a DNS management race condition, the release of AgentSwarms as a self-hostable agentic AI platform, and high-severity vulne..."
+                    },
+                    {
+                        "date":  "2026-10-02",
+                        "file":  "2026-10-02.json",
+                        "title":  "Reddit Tech Radar — October 2, 2026",
+                        "summary":  "Today\u0027s research highlights AWS Bedrock model access restrictions, EU Cyber Resilience Act reporting obligations starting September 11 2026, confirmed Rhysida ransomware attack on Berlin, Cisco ISE CVE-2026-20146 path..."
+                    },
+                    {
+                        "date":  "2026-10-01",
+                        "file":  "2026-10-01.json",
+                        "title":  "Reddit Tech Radar — October 1, 2026",
+                        "summary":  "Today\u0027s research highlights AWS Bedrock model access restrictions, EU Cyber Resilience Act reporting obligations starting September 11 2026, confirmed Rhysida ransomware attack on Berlin, Cisco ISE CVE-2026-20146 path..."
+                    },
+                    {
+                        "date":  "2026-09-30",
+                        "file":  "2026-09-30.json",
+                        "title":  "Reddit Tech Radar — September 30, 2026",
+                        "summary":  "Today\u0027s research highlights active exploitation of critical vulnerabilities in Microsoft Defender (BlueHammer) and Oracle E-Business Suite, a significant supply-chain OAuth token theft affecting Salesforce users, ongo..."
+                    },
+                    {
+                        "date":  "2026-09-29",
+                        "file":  "2026-09-29.json",
+                        "title":  "Reddit Tech Radar — September 29, 2026",
+                        "summary":  "AWS forms EU-based sovereign cloud unit to address data sovereignty concerns as GDPR compliance and government data control demands grow. Major AWS models (GPT-6 Sol/Luna, Claude Opus 5.5) and AI agent frameworks (Str..."
+                    },
+                    {
+                        "date":  "2026-09-29",
+                        "file":  "2026-09-28.json",
+                        "title":  "Reddit Tech Radar — September 29, 2026",
+                        "summary":  "AWS forms EU-based sovereign cloud unit to address data sovereignty concerns as GDPR compliance and government data control demands grow. Major AWS models (GPT-6 Sol/Luna, Claude Opus 5.5) and AI agent frameworks (Str..."
+                    }
+                ]
+}

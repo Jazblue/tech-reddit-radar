@@ -127,7 +127,9 @@ $allowedExisting = @(
     " M data/reddit-tech-radar/latest.json",
     " M data/reddit-tech-radar/archive/$today.json",
     " D data/reddit-tech-radar/archive/$today.json",
-    "?? data/reddit-tech-radar/archive/$today.json"
+    "?? data/reddit-tech-radar/archive/$today.json",
+    " M data/reddit-tech-radar/archive/index.json",
+    "?? data/reddit-tech-radar/archive/index.json"
 )
 
 foreach ($line in $status) {
@@ -146,6 +148,46 @@ try {
 catch {
     Fail "Create archive" $_.Exception.Message
 }
+
+# ------------------------------------------------------------
+# 4b. Regenerate the browsable archive index for the site
+#     data/reddit-tech-radar/archive/index.json
+#     (drives the "Browse Previous Editions" grid in index.html)
+# ------------------------------------------------------------
+
+function New-ArchiveIndex {
+    param([string]$Dir)
+
+    $dash = [char]::ConvertFromUtf32(0x2014)   # em dash, encoding-safe
+
+    $files = Get-ChildItem -Path $Dir -Filter *.json -File |
+        Where-Object { $_.Name -ne 'index.json' } |
+        Sort-Object Name -Descending
+
+    $entries = [System.Collections.Generic.List[object]]::new()
+    foreach ($f in $files) {
+        $j = Get-Content -LiteralPath $f.FullName -Raw | ConvertFrom-Json
+        $date = if ($j.publicationDate) { [string]$j.publicationDate } else { $f.BaseName }
+        $title = "Reddit Tech Radar $dash " + $date
+        try {
+            $dt = [DateTime]::ParseExact($date, 'yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
+            $title = "Reddit Tech Radar $dash " + $dt.ToString('MMMM d, yyyy', [System.Globalization.CultureInfo]::InvariantCulture)
+        }
+        catch {}
+        $sum = [string]$j.summary
+        if ($null -eq $sum) { $sum = '' }
+        if ($sum.Length -gt 220) { $sum = $sum.Substring(0, 217).TrimEnd() + '...' }
+        $entries.Add([ordered]@{ date = $date; file = $f.Name; title = $title; summary = $sum })
+    }
+
+    $obj = [ordered]@{ reports = $entries.ToArray() }
+    $json = $obj | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText((Join-Path $Dir 'index.json'), $json)   # UTF-8, no BOM
+    return $entries.Count
+}
+
+$indexCount = New-ArchiveIndex -Dir $archiveDir
+Write-Host ("Archive index regenerated: {0} editions -> {1}\index.json" -f $indexCount, $archiveDir)
 
 # ------------------------------------------------------------
 # 5. Validate both files independently
@@ -182,17 +224,19 @@ $statusAfterArchive = @(git status --porcelain)
 foreach ($line in $statusAfterArchive) {
     if ($line -notin @(
         " M data/reddit-tech-radar/latest.json",
-        "?? data/reddit-tech-radar/archive/$today.json"
+        "?? data/reddit-tech-radar/archive/$today.json",
+        " M data/reddit-tech-radar/archive/index.json",
+        "?? data/reddit-tech-radar/archive/index.json"
     )) {
         Fail "Git diff safety" "Unexpected change after archive creation: $line"
     }
 }
 
 # ------------------------------------------------------------
-# 8. Stage ONLY the two intended files
+# 8. Stage ONLY the intended files
 # ------------------------------------------------------------
 
-git add -- data/reddit-tech-radar/latest.json "data/reddit-tech-radar/archive/$today.json"
+git add -- data/reddit-tech-radar/latest.json "data/reddit-tech-radar/archive/$today.json" data/reddit-tech-radar/archive/index.json
 
 if ($LASTEXITCODE -ne 0) {
     Fail "Git stage" "git add returned exit code $LASTEXITCODE"
@@ -202,6 +246,7 @@ $staged = @(git diff --cached --name-only)
 
 $expected = @(
     "data/reddit-tech-radar/archive/$today.json",
+    "data/reddit-tech-radar/archive/index.json",
     "data/reddit-tech-radar/latest.json"
 )
 

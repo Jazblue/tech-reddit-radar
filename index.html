@@ -725,7 +725,81 @@
       margin: 0.25rem 0;
       line-height: 1.5;
     }
-  </style>
+
+    /* Archive / browse previous editions */
+    #archive-section .section-sub {
+      color: var(--text-muted);
+      margin: -1rem 0 1.75rem;
+      font-size: .95rem;
+      max-width: 640px;
+    }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .archive-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .archive-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(to bottom, var(--accent), #60a5fa);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .archive-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+    .archive-card:hover::before, .archive-card.active::before { opacity: 1; }
+    .archive-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(59,130,246,.35);
+    }
+    .archive-card .ac-date { font-size: .8rem; color: var(--text-muted); display: flex; align-items: center; gap: .4rem; }
+    .archive-card .ac-title { font-size: 1rem; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+    .archive-card .ac-sum { font-size: .85rem; color: var(--text-secondary); line-height: 1.5; }
+    .archive-card .ac-cta { margin-top: .25rem; font-size: .85rem; color: var(--accent); font-weight: 600; display: flex; align-items: center; gap: .35rem; }
+    .archive-card .ac-latest { position: absolute; top: .75rem; right: .75rem; font-size: .7rem; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; color: var(--success); background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.35); padding: .15rem .55rem; border-radius: 20px; }
+    .archive-empty, .archive-error { color: var(--text-muted); font-size: .95rem; }
+    .archive-error { color: var(--danger); margin-top: 1rem; }
+
+    /* Viewing-a-past-edition banner */
+    .edition-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(59,130,246,.12);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: .9rem 1.25rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .edition-banner span { color: var(--text-secondary); font-size: .95rem; }
+    .edition-banner a { color: var(--accent); font-weight: 600; text-decoration: none; padding: .45rem .9rem; border: 1px solid var(--accent); border-radius: 8px; transition: var(--transition); }
+    .edition-banner a:hover { background: var(--accent); color: #fff; }
+
+    @media (max-width: 600px) {
+      .edition-banner { flex-direction: column; align-items: flex-start; }
+    }
+    </style>
 </head>
 <body>
   <!-- Theme Toggle (optional future enhancement) -->
@@ -744,6 +818,12 @@
   </header>
 
   <main>
+    <!-- Viewing a past edition -->
+    <div id="edition-banner" class="edition-banner hidden">
+      <span id="edition-banner-text"></span>
+      <a href="#" id="edition-back" onclick="backToLatest();return false;">&larr; Back to latest</a>
+    </div>
+
     <!-- Summary Section -->
         <section id="summary-section" class="fade-in-up stagger-delay-1 hidden">
           <h2>Summary</h2>
@@ -754,6 +834,14 @@
         <section id="biggest-section" class="fade-in-up stagger-delay-2 hidden">
           <h2>Biggest Discussions</h2>
           <div class="card-grid" id="biggest-discussions"></div>
+        </section>
+
+        <!-- Archive / Browse previous editions -->
+        <section id="archive-section" class="fade-in-up stagger-delay-3">
+          <h2>Browse Previous Editions</h2>
+          <p class="section-sub">Click any day to review that edition&rsquo;s summary and top discussions. A new edition is added to this list automatically every time the radar runs.</p>
+          <div class="archive-grid" id="archive-editions"></div>
+          <div id="archive-error" class="archive-error hidden"></div>
         </section>
 
         <!-- AI Watch -->
@@ -1053,7 +1141,75 @@
         .replace(/'/g, '&#039;');
     }
 
+    /* ---------- Archive / browse previous editions ---------- */
+    let currentFile = null;
+
+    function prettyDate(isoDate) {
+      const d = new Date(isoDate + 'T00:00:00');
+      if (isNaN(d)) return isoDate;
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function renderArchive(list) {
+      const grid = document.getElementById('archive-editions');
+      if (!grid) return;
+      if (!list.length) { grid.innerHTML = '<p class="archive-empty">No archived editions yet.</p>'; return; }
+      grid.innerHTML = list.map((r, i) => {
+        const d = r.date || r.file;
+        const latestTag = (i === 0) ? '<span class="ac-latest">Latest</span>' : '';
+        return `<article class="archive-card${r.file === currentFile ? ' active' : ''}" data-file="${r.file}" onclick="viewEdition('${r.file}')">
+          ${latestTag}
+          <span class="ac-date">📅 ${escapeHtml(prettyDate(d))}</span>
+          <span class="ac-title">${escapeHtml(r.title || ('Reddit Tech Radar — ' + d))}</span>
+          <span class="ac-sum">${escapeHtml(r.summary || '')}</span>
+          <span class="ac-cta">Read edition &rarr;</span>
+        </article>`;
+      }).join('');
+    }
+
+    async function loadArchiveIndex() {
+      const errEl = document.getElementById('archive-error');
+      try {
+        const res = await fetch('data/reddit-tech-radar/archive/index.json');
+        if (!res.ok) throw new Error('Failed to load archive index');
+        const data = await res.json();
+        let list = Array.isArray(data.reports) ? data.reports : (data.reports ? [data.reports] : []);
+        if (errEl) errEl.classList.add('hidden');
+        renderArchive(list);
+      } catch (e) {
+        if (errEl) { errEl.textContent = 'Could not load the edition archive: ' + e.message; errEl.classList.remove('hidden'); }
+      }
+    }
+
+    async function viewEdition(file) {
+      currentFile = file;
+      document.querySelectorAll('.archive-card').forEach(c => c.classList.toggle('active', c.dataset.file === file));
+      try {
+        const res = await fetch('data/reddit-tech-radar/archive/' + encodeURIComponent(file));
+        if (!res.ok) throw new Error('Failed to load ' + file);
+        const data = await res.json();
+        render(data);
+        const txt = document.getElementById('edition-banner-text');
+        const banner = document.getElementById('edition-banner');
+        if (txt) txt.innerHTML = 'Viewing edition <strong>' + escapeHtml(data.publicationDate || file) + '</strong> &mdash; not the latest edition.';
+        if (banner) banner.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (e) {
+        alert('Could not load that edition: ' + e.message);
+      }
+    }
+
+    function backToLatest() {
+      currentFile = null;
+      const banner = document.getElementById('edition-banner');
+      if (banner) banner.classList.add('hidden');
+      document.querySelectorAll('.archive-card').forEach(c => c.classList.remove('active'));
+      loadData();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     loadData();
+    loadArchiveIndex();
   </script>
 </body>
 </html>
