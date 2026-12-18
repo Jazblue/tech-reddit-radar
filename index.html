@@ -1175,7 +1175,7 @@
         const data = await res.json();
         let list = Array.isArray(data.reports) ? data.reports : (data.reports ? [data.reports] : []);
         if (errEl) errEl.classList.add('hidden');
-        renderArchive(list);
+        renderArchive(list.slice(0, 10));
       } catch (e) {
         if (errEl) { errEl.textContent = 'Could not load the edition archive: ' + e.message; errEl.classList.remove('hidden'); }
       }
