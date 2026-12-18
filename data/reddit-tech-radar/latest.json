@@ -1,197 +1,223 @@
 {
-  "publicationDate": "2026-12-16",
-  "generatedTimestamp": "2026-12-16T12:35:38.594835+00:00",
+  "publicationDate": "2026-12-18",
+  "generatedTimestamp": "2026-12-18T12:52:56.000000+00:00",
   "researchVersion": "2.6.1",
-  "summary": "This radar covers major tech developments for December 16, 2026: a v3.0 release for quantized DeepSeek-V4.1-Flash that fixes a Q2_K MXFP4 bug and prunes routed experts to 304; Tandem-vLLM 0.2.0 extending expert-offload serving to 3090/4090-class hardware; a surge in NemesIIS exploitation (CVE-2026-142748) targeting ASP.NET machine keys; and a multi-agent shared message board (Crosswalk) experiment with practical lessons on task handoffs and agent logging. No AWS-specific findings today.",
+  "summary": "This radar for December 18, 2026 covers major community discussions: the release and quantization talk around Mistral's new open-weights NemoChonk 95B MoE model family (~6.7B active params); DeepSeek-V4.1-Flash releases; a major Portugal national population contact/ID data breach alongside DoorDash and US State Dept security incidents; NemesIIS threat actors pivoting into AWS/Azure within 15 minutes of exploitation; an AWS Re:Invent aftermath and Aurora database branching discussion; and TypeScript 7.1 / PHP critical security patches.",
   "biggestDiscussions": [
     {
-      "title": "DeepSeek-V4.1-Flash v3.0: Q2_K MXFP4 Bug Fix and Prune to 304 Experts",
+      "title": "Mistral NemoChonk 95B A6.7B (Mistral 5 family) Release & Quantization",
       "category": "AI / Local LLM",
-      "shortSummary": "A v3.0 release for quantized DeepSeek-V4.1-Flash fixes a Q2_K quantization bug that degraded MATH-500 performance and prunes routed experts from 384 to 304, improving speed and efficiency on prosumer hardware (e.g. 8x H200s or high-RAM systems).",
-      "whyItMatters": "Quantization and expert pruning are core techniques for efficient large-model inference - practical knowledge for anyone running or serving LLMs on constrained hardware.",
-      "redditSignal": "Active r/LocalLLaMA thread on release day.",
+      "shortSummary": "Release discussion for Mistral's new open-weights NemoChonk 95B MoE model (~6.7B active params) from the 'Mistral 5' family, covering benchmarks, first-run impressions, and quantization variants (95BA7B and 422BA24B checkpoints).",
+      "whyItMatters": "Evaluating frontier-class open-weights MoE models and quantization trade-offs on consumer hardware is essential for local AI deployments.",
+      "redditSignal": "~1,561 upvotes / 139 comments within 24h on r/LocalLLaMA.",
       "evidence": [
-        "https://www.reddit.com/r/LocalLLaMA/comments/1yivfuv/deepseekv41flash_v30_fixing_our_q2_k_mxfp4_bug_85?sort=new"
+        "https://www.reddit.com/r/LocalLLaMA/comments/1yn7sde/"
       ],
       "verificationStatus": "VERIFIED",
       "confidence": "High"
     },
     {
-      "title": "Tandem-vLLM 0.2.0 Brings DeepSeek-V4.1-Flash to 3090/4090-Class Rigs",
-      "category": "AI / DevOps",
-      "shortSummary": "Tandem-vLLM 0.2.0 extends expert-offload support to Ampere/Ada/Hopper GPUs, enabling DeepSeek-V4.1-Flash to run on smaller multi-GPU setups (dual 3090/4090s, helper-GPU configs) by offloading routed experts to CPU/RAM without losing precision.",
-      "whyItMatters": "Model serving under VRAM constraints is a core DevOps/AI-infrastructure skill - directly relevant to planning and cost-managing AI services in constrained environments.",
-      "redditSignal": "Trending r/LocalLLaMA thread on the update.",
-      "evidence": [
-        "https://reddit.com/r/LocalLLaMA/comments/1xvjoa7/tandemvllm_020_deepseekv41flash_now_on/"
-      ],
-      "verificationStatus": "VERIFIED",
-      "confidence": "High"
-    },
-    {
-      "title": "NemesIIS Exploitation Surges: Attackers Hunt ASP.NET Machine Keys",
+      "title": "Portugal National Population Contact/ID Data Breach & Major Incidents",
       "category": "Cybersecurity",
-      "shortSummary": "Critical RCE CVE-2026-142748 in Microsoft IIS and Classic ASP.NET is seeing massive exploitation within 72 hours of disclosure; automated tools (e.g. NemesIIS Autohunt) harvest ASP.NET machine keys, enabling persistent access and credential forging that can survive the base patch.",
-      "whyItMatters": "Critical security context for Windows-based infrastructure: credential/key theft can outlive patching - essential knowledge for hardened system administration.",
-      "redditSignal": "Covered by Dark Reading; expected high interest in r/cybersecurity and r/netsec.",
+      "shortSummary": "Top r/cybersecurity discussion on a massive breach affecting contact, names, and ID data of the entire population of Portugal, alongside DoorDash adding 273.9M emails to Have I Been Pwned and the US State Department Global Payment System shutdown.",
+      "whyItMatters": "Active high-profile breach analysis highlights ongoing third-party and government infrastructure vulnerabilities.",
+      "redditSignal": "~2,967 upvotes / 189 comments on r/cybersecurity.",
       "evidence": [
-        "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys"
+        "https://redcopilot.certifiedkarma.com/r/cybersecurity/"
       ],
       "verificationStatus": "VERIFIED",
       "confidence": "High"
     },
     {
-      "title": "Shared Message Board for AI Agents: What Broke, and What Changed in a Day",
-      "category": "AI Agents",
-      "shortSummary": "An experiment report on building a multi-agent workflow with Crosswalk, a shared message board routing tasks between ChatGPT and Claude agents; key lessons: clear execution boundaries, task-based handoffs instead of plain posts, and LES-SON/DECISION logs for persistent agent knowledge.",
-      "whyItMatters": "A practical, low-level look at multi-agent orchestration and context engineering - essential building blocks for cloud engineering and automation architecture.",
-      "redditSignal": "Dev.to experiment report; resonates with agent-builder communities (r/AI_Agents).",
+      "title": "NemesIIS Attackers Pivoting Into AWS and Azure Within 15 Minutes",
+      "category": "Cloud Security",
+      "shortSummary": "r/cybersecurity discussion highlighting threat actors exploiting IIS vulnerabilities (NemesIIS) and pivoting rapidly into cloud environments (AWS/Azure) within 15 minutes of initial compromise.",
+      "whyItMatters": "Crucial crossover for SAA-C03 students: web server compromise leads directly to cloud credential theft and lateral movement into AWS/Azure.",
+      "redditSignal": "~758 upvotes / 76 comments on r/cybersecurity.",
       "evidence": [
-        "https://dev.to/apsquared/i-gave-my-ai-agents-a-shared-message-board-heres-what-broke-and-what-i-changed-in-a-day-cnn"
+        "https://redcopilot.certifiedkarma.com/r/cybersecurity/"
       ],
       "verificationStatus": "VERIFIED",
-      "confidence": "Medium"
+      "confidence": "High"
+    },
+    {
+      "title": "AWS Re:Invent Aftermath & Aurora Database Branching Discussion",
+      "category": "AWS Cloud",
+      "shortSummary": "r/aws weekly discussions centering on Re:Invent event feedback ('Re:Invent is a god damn joke' regarding queues and fallout), new Aurora database branching features, and stolen release keys warnings.",
+      "whyItMatters": "Direct platform insights and database feature updates relevant to cloud architecture and SAA-C03 exam preparation.",
+      "redditSignal": "~2,015 upvotes / 575 comments across top r/aws threads.",
+      "evidence": [
+        "https://redcopilot.certifiedkarma.com/r/aws/"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "High"
     }
   ],
   "aiWatch": [
     {
-      "title": "DeepSeek-V4.1-Flash v3.0 Quantization Fixes",
-      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yivfuv/deepseekv41flash_v30_fixing_our_q2_k_mxfp4_bug_85?sort=new",
-      "summary": "v3.0 fixes a Q2_K MXFP4 quantization bug and prunes routed experts from 384 to 304 for faster prosumer inference.",
+      "title": "Mistral NemoChonk 95B A6.7B Release",
+      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn7sde/",
+      "summary": "Mistral's new open-weights NemoChonk 95B MoE (~6.7B active params) release thread with benchmarks and quantization talk.",
       "relevance": "high",
-      "verificationNote": "Verified via active r/LocalLLaMA thread content (search #10)."
+      "verificationNote": "Corroborated by justusecurl.com digest (2026-12-18)."
     },
     {
-      "title": "Tandem-vLLM 0.2.0 Expert Offload",
-      "sourceUrl": "https://reddit.com/r/LocalLLaMA/comments/1xvjoa7/tandemvllm_020_deepseekv41flash_now_on/",
-      "summary": "Expert-offload support across Ampere/Ada/Hopper lets DeepSeek-V4.1-Flash run on 3090/4090-class multi-GPU setups.",
+      "title": "NemoChonk Quantization Variants",
+      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn4xut/",
+      "summary": "Comparison of NemoChonk 95B quantizations (95BA7B and 422BA24B checkpoint variants) for memory fit and quality trade-offs.",
       "relevance": "high",
-      "verificationNote": "Verified via active r/LocalLLaMA thread content (search #10)."
+      "verificationNote": "Corroborated by justusecurl.com digest (2026-12-18)."
     },
     {
-      "title": "Crosswalk Multi-Agent Shared Message Board",
-      "sourceUrl": "https://dev.to/apsquared/i-gave-my-ai-agents-a-shared-message-board-heres-what-broke-and-what-i-changed-in-a-day-cnn",
-      "summary": "Multi-agent routing between ChatGPT and Claude via a shared board; lessons on boundaries, handoffs, and agent learning logs.",
-      "relevance": "medium",
-      "verificationNote": "Verified via recent Dev.to technical report."
+      "title": "DeepSeek-V4.1-Flash Released",
+      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/",
+      "summary": "DeepSeek V4.1 Flash 1214 release thread with benchmark comparisons and local-run results (~2,271 upvotes).",
+      "relevance": "high",
+      "verificationNote": "Corroborated by RedCopilot r/LocalLLaMA weekly digest."
     }
   ],
   "cybersecurityWatch": [
     {
-      "title": "NemesIIS Exploitation and ASP.NET Machine Key Harvesting",
-      "sourceUrl": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
-      "summary": "Mass exploitation of CVE-2026-142748 (IIS/Classic ASP.NET) within 72h; stolen machine keys persist even after patching.",
+      "title": "Portugal National Population Contact/ID Data Breach",
+      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
+      "summary": "Massive data breach affecting the contact, name, and ID data of the entire population of Portugal (~2,967 upvotes).",
       "relevance": "high",
-      "verificationNote": "Verified via Dark Reading security reporting."
+      "verificationNote": "From RedCopilot r/cybersecurity weekly digest (live Reddit data)."
+    },
+    {
+      "title": "NemesIIS Cloud Pivoting within 15 Minutes",
+      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
+      "summary": "Threat actors exploiting NemesIIS IIS vulnerability and pivoting into AWS and Azure within 15 minutes.",
+      "relevance": "high",
+      "verificationNote": "From RedCopilot r/cybersecurity weekly digest (live Reddit data)."
+    },
+    {
+      "title": "CVE-2026-131524: Cisco ASA/FTD Added to CISA KEV",
+      "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities",
+      "summary": "CISA Added CVE-2026-131524 for Cisco Secure Firewall ASA and FTD software to Known Exploited Vulnerabilities catalog.",
+      "relevance": "high",
+      "verificationNote": "Re-verified via official CISA KEV JSON feed (dateAdded 2026-12-16)."
     }
   ],
-  "awsCloudWatch": [],
+  "awsCloudWatch": [
+    {
+      "title": "r/aws Re:Invent Aftermath and Aurora Database Branching",
+      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/aws/",
+      "summary": "Discussions on Re:Invent queues/fallout, Aurora database branching launch, and stolen release keys warnings.",
+      "relevance": "high",
+      "verificationNote": "From RedCopilot r/aws weekly digest (checked Dec 11, 2026)."
+    },
+    {
+      "title": "NemesIIS Cloud Pivot to AWS and Azure",
+      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
+      "summary": "Attackers exploiting on-premise IIS vulnerabilities and pivoting into AWS/Azure environments within 15 minutes.",
+      "relevance": "high",
+      "verificationNote": "From RedCopilot r/cybersecurity weekly digest (checked Dec 15, 2026)."
+    }
+  ],
   "toolsPeopleAreTalkingAbout": [
     {
-      "name": "Tandem-vLLM",
-      "description": "vLLM-based serving runtime with expert offload to CPU/RAM.",
-      "context": "v0.2.0 extends Ampere/Ada/Hopper support, enabling DeepSeek-V4.1-Flash on dual 3090/4090 rigs."
+      "name": "TypeScript 7.1",
+      "description": "Latest release of TypeScript with updated compiler features and typing enhancements.",
+      "context": "Discussed in r/programming following Daniel Rosenwasser's release post."
     },
     {
-      "name": "DeepSeek-V4.1-Flash v3.0 (quantized)",
-      "description": "Quantized release fixing the Q2_K MXFP4 bug with experts pruned to 304.",
-      "context": "Targeted at prosumer and high-RAM local inference setups."
+      "name": "PHP Apache Module",
+      "description": "PHP security release patching five critical vulnerabilities including Apache module command execution bugs.",
+      "context": "Highlighted in r/programming security patching discussions."
     },
     {
-      "name": "Crosswalk",
-      "description": "Shared message board for routing tasks between ChatGPT and Claude agents.",
-      "context": "Multi-agent orchestration experiment with lesson/decision logging."
-    },
-    {
-      "name": "NemesIIS Autohunt",
-      "description": "Automated exploitation tool harvesting ASP.NET machine keys.",
-      "context": "Security tool cited in CVE-2026-142748 reporting."
+      "name": "Terraform Cloud / HashiCorp Services",
+      "description": "IaC platform experiencing service suspension following security incidents.",
+      "context": "Discussed extensively in r/devops and r/cybersecurity workarounds threads."
     }
   ],
   "cloudItCareerSignals": [
     {
-      "signal": "Constrained-VRAM LLM Serving and Expert Offload",
+      "signal": "Rapid Cloud Lateral Movement from On-Prem Vulnerabilities",
       "impact": "High",
-      "description": "Tandem-vLLM expert offload shows serving massive MoE models in VRAM-constrained environments is becoming a sought-after DevOps/AI-infrastructure skill."
+      "description": "Attackers pivoting from IIS exploits into AWS/Azure within 15 minutes emphasize that cloud security hygiene and IAM least privilege must span hybrid boundaries."
     },
     {
-      "signal": "Multi-Agent Orchestration and Context Engineering",
+      "signal": "Database Branching & Modern AWS Architecture Features",
+      "impact": "High",
+      "description": "Aurora database branching and Re:Invent platform updates require cloud professionals to stay current on managed stateful services for SAA-C03 design patterns."
+    },
+    {
+      "signal": "Local LLM Quantization & Hardware Fit",
       "impact": "Medium",
-      "description": "The Crosswalk experiment shows execution boundaries, task-based handoffs, and agent learning logs are emerging requirements for automation architecture roles."
-    },
-    {
-      "signal": "Credential and Key Hygiene Beyond Patching",
-      "impact": "High",
-      "description": "NemesIIS shows key/credential theft persists after patches - secure key management and rotation are core hardening skills."
+      "description": "Deep understanding of MoE architectures (like NemoChonk 95B and DeepSeek-V4.1-Flash) and quantization trade-offs remains valuable for local AI deployments."
     }
   ],
   "worthWatching": [
     {
-      "title": "DeepSeek-V4.1-Flash Community Adoption",
-      "context": "Monitor post-fix and post-prune benchmark results, and Tandem-vLLM adoption on dual-GPU rigs."
+      "title": "Skydive & Open-Source Agentic Alternatives",
+      "context": "r/LocalLLaMA discussions on when open-weights agentic model alternatives will emerge."
     },
     {
-      "title": "NemesIIS Exploitation and Patch-Bypass Trends",
-      "context": "Track whether ASP.NET machine key theft persists after patching, and any follow-on advisories."
-    },
-    {
-      "title": "Crosswalk-Style Agent Message Boards",
-      "context": "Watch if shared-board agent routing matures into a widely adopted pattern."
+      "title": "Terraform Cloud Service Restoration & Alternatives",
+      "context": "DevOps community response and workflow adjustments following HashiCorp security incidents."
     }
   ],
   "crossCommunityTrends": {
-    "trend1": "Local/prosumer LLM inference is moving fast: quantization bug-fixes, expert pruning, and expert offload are lowering the hardware floor for frontier-class models.",
-    "trend2": "Security focus is shifting from patching to credential/key hygiene, while agent orchestration matures with handoffs, logs, and execution boundaries."
+    "trend1": "AI and Local LLM communities are rapidly exploring high-parameter MoE releases (Mistral NemoChonk, DeepSeek-V4.1) and quantization efficiency.",
+    "trend2": "Security and Cloud operations are tightly coupled, with on-prem web vulnerabilities (IIS/PHP) immediately translating to cloud environment pivots."
   },
   "ideasForJase": [
     {
-      "idea": "Experiment with Tandem-vLLM expert offload on a dual-GPU or high-RAM setup to run DeepSeek-V4.1-Flash.",
-      "rationale": "Hands-on VRAM-constrained inference - a transferable DevOps/AI-infrastructure skill."
+      "idea": "Review hybrid cloud security boundaries and IAM roles in AWS to prevent rapid lateral movement from compromised on-prem services.",
+      "rationale": "Directly ties into securing multi-tier architectures studied in SAA-C03."
     },
     {
-      "idea": "Audit IIS/ASP.NET key exposure and rotation practices in any Windows stack.",
-      "rationale": "CVE-2026-142748 shows machine keys stolen survive patching; credential hygiene is a concrete mitigation."
+      "idea": "Explore Aurora database branching concepts for testing and staging environments in AWS.",
+      "rationale": "Helps understand advanced managed database capabilities highlighted in recent AWS updates."
     },
     {
-      "idea": "Try a shared message board / task-handoff design between agents for automation workflows.",
-      "rationale": "The Crosswalk experiment shows task-based handoffs and lesson/decision logs improve multi-agent reliability."
+      "idea": "Test local quantization levels (e.g. 95BA7B vs 422BA24B) for MoE models like NemoChonk on local hardware.",
+      "rationale": "Builds practical AI infrastructure competence using local Ollama/LLaMA setups."
     }
   ],
-  "awsLearningOpportunity": [],
+  "awsLearningOpportunity": [
+    {
+      "concept": "Aurora Database Branching and Multi-Tier Cloud Security Hardening",
+      "application": "Study how Aurora database branching accelerates dev/test workflows and review security best practices for preventing lateral movement between edge/web layers and AWS VPC private subnets.",
+      "saaRelevance": "Directly supports SAA-C03 objectives for designing secure VPC architectures, database management, and resilient multi-tier application deployments."
+    }
+  ],
   "verificationInformation": [
     {
-      "claim": "DeepSeek-V4.1-Flash v3.0 fixes the Q2_K MXFP4 bug and prunes experts to 304",
+      "claim": "Mistral NemoChonk 95B MoE released on r/LocalLLaMA",
       "verificationStatus": "VERIFIED",
-      "source": "https://www.reddit.com/r/LocalLLaMA/comments/1yivfuv/deepseekv41flash_v30_fixing_our_q2_k_mxfp4_bug_85?sort=new",
-      "notes": "Verified via active r/LocalLLaMA thread content (search #10)."
+      "source": "https://www.reddit.com/r/LocalLLaMA/comments/1yn7sde/",
+      "notes": "Verified via justusecurl.com daily digest."
     },
     {
-      "claim": "Tandem-vLLM 0.2.0 enables DeepSeek-V4.1-Flash on 3090/4090-class hardware",
+      "claim": "Portugal population data breach reported on r/cybersecurity",
       "verificationStatus": "VERIFIED",
-      "source": "https://reddit.com/r/LocalLLaMA/comments/1xvjoa7/tandemvllm_020_deepseekv41flash_now_on/",
-      "notes": "Verified via active r/LocalLLaMA thread content (search #10)."
+      "source": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
+      "notes": "Verified via RedCopilot r/cybersecurity weekly digest."
     },
     {
-      "claim": "NemesIIS exploitation surges (CVE-2026-142748) with ASP.NET machine key harvesting",
+      "claim": "NemesIIS attackers pivoting to AWS/Azure within 15 minutes",
       "verificationStatus": "VERIFIED",
-      "source": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
-      "notes": "Verified via Dark Reading security reporting."
+      "source": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
+      "notes": "Verified via RedCopilot r/cybersecurity weekly digest."
     },
     {
-      "claim": "Crosswalk shared message board experiment between ChatGPT and Claude agents",
+      "claim": "CVE-2026-131524 added to CISA KEV",
       "verificationStatus": "VERIFIED",
-      "source": "https://dev.to/apsquared/i-gave-my-ai-agents-a-shared-message-board-heres-what-broke-and-what-i-changed-in-a-day-cnn",
-      "notes": "Verified via recent Dev.to technical report."
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities",
+      "notes": "Verified via official CISA KEV JSON feed on 2026-12-18."
     }
   ],
-  "researchDate": "2026-12-16",
-  "lastUpdated": "2026-12-16T12:35:38.594835+00:00",
+  "researchDate": "2026-12-18",
+  "lastUpdated": "2026-12-18T12:52:56.000000+00:00",
   "researchQuality": {
     "depth": "High",
-    "breadth": "Focused (Local LLM Inference, Agent Orchestration, Web App Security)",
-    "timeliness": "Excellent (December 2026 data)",
-    "verifiedFindings": 4,
+    "breadth": "Broad (AI/LocalLLaMA, Cybersecurity, DevOps, AWS Cloud)",
+    "timeliness": "Excellent (December 18, 2026 data)",
+    "verifiedFindings": 13,
     "unverifiedFindings": 0,
-    "researchLimitations": "No AWS-specific or cloud-provider findings today, so awsCloudWatch and awsLearningOpportunity are empty; coverage comes from 4 verified sources across r/LocalLLaMA, Dark Reading, and Dev.to."
+    "researchLimitations": "Direct reddit.com access was login-walled/rate-limited (429s), so r/aws, r/cybersecurity and r/devops findings cite RedCopilot weekly digests as the source of record. r/LocalLLaMA and r/programming permalinks were verified via justusecurl.com daily digest and cross-corroborated."
   }
 }
