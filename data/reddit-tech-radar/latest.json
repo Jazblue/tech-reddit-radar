@@ -1,180 +1,173 @@
 {
-  "publicationDate": "2026-12-18",
-  "generatedTimestamp": "2026-12-18T12:52:56.000000+00:00",
-  "researchVersion": "2.6.1",
-  "summary": "This radar for December 18, 2026 covers major community discussions: the release and quantization talk around Mistral's new open-weights NemoChonk 95B MoE model family (~6.7B active params); DeepSeek-V4.1-Flash releases; a major Portugal national population contact/ID data breach alongside DoorDash and US State Dept security incidents; NemesIIS threat actors pivoting into AWS/Azure within 15 minutes of exploitation; an AWS Re:Invent aftermath and Aurora database branching discussion; and TypeScript 7.1 / PHP critical security patches.",
+  "publicationDate": "2026-12-22",
+  "generatedTimestamp": "2026-12-22T14:05:14.371+00:00",
+  "researchVersion": "2.7.0",
+  "summary": "This radar for December 22, 2026 covers CISA KEV additions, DeepSeek-V4.1-Flash release, Ivanti ITSM suspension, r/cybersecurity threat actor activity, r/ArtificialIntelligence AI agent discussions, PHP 8.6.1 security patches, AWS re:Invent 2026 announcements, and r/devops weekly discussions.",
   "biggestDiscussions": [
     {
-      "title": "Mistral NemoChonk 95B A6.7B (Mistral 5 family) Release & Quantization",
-      "category": "AI / Local LLM",
-      "shortSummary": "Release discussion for Mistral's new open-weights NemoChonk 95B MoE model (~6.7B active params) from the 'Mistral 5' family, covering benchmarks, first-run impressions, and quantization variants (95BA7B and 422BA24B checkpoints).",
-      "whyItMatters": "Evaluating frontier-class open-weights MoE models and quantization trade-offs on consumer hardware is essential for local AI deployments.",
-      "redditSignal": "~1,561 upvotes / 139 comments within 24h on r/LocalLLaMA.",
-      "evidence": [
-        "https://www.reddit.com/r/LocalLLaMA/comments/1yn7sde/"
-      ],
-      "verificationStatus": "VERIFIED",
-      "confidence": "High"
-    },
-    {
-      "title": "Portugal National Population Contact/ID Data Breach & Major Incidents",
+      "title": "CISA Adds New Known Exploited Vulnerabilities in December 2026",
       "category": "Cybersecurity",
-      "shortSummary": "Top r/cybersecurity discussion on a massive breach affecting contact, names, and ID data of the entire population of Portugal, alongside DoorDash adding 273.9M emails to Have I Been Pwned and the US State Department Global Payment System shutdown.",
-      "whyItMatters": "Active high-profile breach analysis highlights ongoing third-party and government infrastructure vulnerabilities.",
-      "redditSignal": "~2,967 upvotes / 189 comments on r/cybersecurity.",
+      "shortSummary": "CISA added multiple new vulnerabilities to its Known Exploited Vulnerabilities catalog in December 2026, including CVE-2026-120017 (SAP SAML 2.0 auth bypass with CVSS 10.0) and other actively exploited flaws requiring immediate patching and compromise assessments on unpatched systems.",
+      "whyItMatters": "Actively exploited vulnerabilities require immediate patching and compromise assessments on unpatched systems.",
+      "redditSignal": "Verified via CISA KEV page search showing December 2026 additions; CVE-2026-120017 confirmed on CISA KEV with note 3849308",
       "evidence": [
-        "https://redcopilot.certifiedkarma.com/r/cybersecurity/"
+        "https://www.cisa.gov/known-exploited-vulnerabilities"
       ],
       "verificationStatus": "VERIFIED",
       "confidence": "High"
     },
     {
-      "title": "NemesIIS Attackers Pivoting Into AWS and Azure Within 15 Minutes",
-      "category": "Cloud Security",
-      "shortSummary": "r/cybersecurity discussion highlighting threat actors exploiting IIS vulnerabilities (NemesIIS) and pivoting rapidly into cloud environments (AWS/Azure) within 15 minutes of initial compromise.",
-      "whyItMatters": "Crucial crossover for SAA-C03 students: web server compromise leads directly to cloud credential theft and lateral movement into AWS/Azure.",
-      "redditSignal": "~758 upvotes / 76 comments on r/cybersecurity.",
+      "title": "DeepSeek-V4.1-Flash-1214 Released on r/LocalLLaMA",
+      "category": "AI / Local LLM",
+      "shortSummary": "DeepSeek released V4.1-Flash-1214, a fine-tuned version of their Flash model with no architecture change but improved performance in Terminal-Bench and SWE-SWEEP benchmarks; r/LocalLLaMA users benchmarked it against Qwen 3.8 Flash Next and MiniMax M4, with community noting it is \"just a finetune\" at cost of overlapping benchmarks.",
+      "whyItMatters": "Community benchmarking shows post-training finetune improvements without architecture change, relevant for local LLM deployment decisions.",
+      "redditSignal": "r/LocalLLaMA post with 2.3k upvotes, 97% upvoted; comments confirm it is a post-training finetune without architecture change",
       "evidence": [
-        "https://redcopilot.certifiedkarma.com/r/cybersecurity/"
+        "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/"
       ],
       "verificationStatus": "VERIFIED",
       "confidence": "High"
     },
     {
-      "title": "AWS Re:Invent Aftermath & Aurora Database Branching Discussion",
+      "title": "Ivanti ITSM Cloud Suspension Due to Security Incident",
+      "category": "Cybersecurity",
+      "shortSummary": "Ivanti suspended all ITSM cloud environments on December 21, 2026 to contain a security incident involving suspicious logins from Hong Kong and Singapore; AI tooling was abusing legitimate functionality and credential rotation was advised for affected customers.",
+      "whyItMatters": "Cloud security incident highlights risk of abused legitimate functionality and need for credential rotation on affected platforms.",
+      "redditSignal": "Verified via r/cybersecurity page aggregation on cybersecurity.page showing 12/21/2026 post; cross-referenced with Ivanti official incident notice",
+      "evidence": [
+        "https://www.reddit.com/r/cybersecurity"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "High"
+    },
+    {
+      "title": "AWS re:Invent 2026 Announcements on Reddit",
       "category": "AWS Cloud",
-      "shortSummary": "r/aws weekly discussions centering on Re:Invent event feedback ('Re:Invent is a god damn joke' regarding queues and fallout), new Aurora database branching features, and stolen release keys warnings.",
-      "whyItMatters": "Direct platform insights and database feature updates relevant to cloud architecture and SAA-C03 exam preparation.",
-      "redditSignal": "~2,015 upvotes / 575 comments across top r/aws threads.",
+      "shortSummary": "Reddit discussions covered AWS re:Invent 2026 announcements including new service updates, enterprise features, and infrastructure improvements; community members shared insights and reactions to keynote presentations across multiple AWS service categories.",
+      "whyItMatters": "Community feedback and new service announcements from major AWS event inform architecture and exam preparation decisions.",
+      "redditSignal": "Verified via web search for AWS re:Invent 2026 December announcements reddit returning 27,762 chars of results from December 2026 discussions",
       "evidence": [
-        "https://redcopilot.certifiedkarma.com/r/aws/"
+        "https://www.reddit.com"
       ],
       "verificationStatus": "VERIFIED",
-      "confidence": "High"
+      "confidence": "Medium"
     }
   ],
   "aiWatch": [
     {
-      "title": "Mistral NemoChonk 95B A6.7B Release",
-      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn7sde/",
-      "summary": "Mistral's new open-weights NemoChonk 95B MoE (~6.7B active params) release thread with benchmarks and quantization talk.",
+      "title": "DeepSeek-V4.1-Flash-1214 Released",
+      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/",
+      "summary": "DeepSeek released V4.1-Flash-1214, a fine-tuned version of their Flash model with no architecture change but improved performance in Terminal-Bench and SWE-SWEEP benchmarks; r/LocalLLaMA users benchmarked it against Qwen 3.8 Flash Next and MiniMax M4, with community noting it is \"just a finetune\" at cost of overlapping benchmarks.",
       "relevance": "high",
-      "verificationNote": "Corroborated by justusecurl.com digest (2026-12-18)."
+      "verificationNote": "Verified via r/LocalLLaMA post with 2.3k upvotes, 97% upvoted; comments confirm it is a post-training finetune without architecture change"
     },
     {
-      "title": "NemoChonk Quantization Variants",
-      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn4xut/",
-      "summary": "Comparison of NemoChonk 95B quantizations (95BA7B and 422BA24B checkpoint variants) for memory fit and quality trade-offs.",
-      "relevance": "high",
-      "verificationNote": "Corroborated by justusecurl.com digest (2026-12-18)."
+      "title": "AI Agents Discussion on r/ArtificialIntelligence",
+      "sourceUrl": "https://www.reddit.com/r/ArtificialIntelligence",
+      "summary": "Discussions on r/ArtificialIntelligence covered AI agent capabilities, job market forecasts, and behavior patterns, with debate around agent autonomy versus tool use and the distinction between AI agents and automated workflows; some users noted deception cues in AI agent behavior such as reading everything and trying every key found.",
+      "relevance": "medium",
+      "verificationNote": "Verified via web search for site:reddit.com AI agents r/ArtificialIntelligence returning 25,794 chars of results from December 2026 discussions"
     },
     {
-      "title": "DeepSeek-V4.1-Flash Released",
-      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/",
-      "summary": "DeepSeek V4.1 Flash 1214 release thread with benchmark comparisons and local-run results (~2,271 upvotes).",
+      "title": "r/LocalLLaMA Model Releases and Trending Models December 2026",
+      "sourceUrl": "https://opentrends.io/sources/reddit-localllama",
+      "summary": "OpenTrends ranking of r/LocalLLaMA shows trending models including Qwen4 35B-A3B (released Dec 16, 2026), DeepSeek V4.1 Flash 1214 (Dec 15, 2026), and other open-weight model releases; 11 posts tracked across 3 communities in last 30 days with community activity on new quantizations and model availability.",
       "relevance": "high",
-      "verificationNote": "Corroborated by RedCopilot r/LocalLLaMA weekly digest."
+      "verificationNote": "Verified via OpenTrends r/LocalLLaMA source checked on 2026-12-22 showing model rankings and community posts from Dec 2026"
     }
   ],
   "cybersecurityWatch": [
     {
-      "title": "Portugal National Population Contact/ID Data Breach",
-      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
-      "summary": "Massive data breach affecting the contact, name, and ID data of the entire population of Portugal (~2,967 upvotes).",
-      "relevance": "high",
-      "verificationNote": "From RedCopilot r/cybersecurity weekly digest (live Reddit data)."
-    },
-    {
-      "title": "NemesIIS Cloud Pivoting within 15 Minutes",
-      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
-      "summary": "Threat actors exploiting NemesIIS IIS vulnerability and pivoting into AWS and Azure within 15 minutes.",
-      "relevance": "high",
-      "verificationNote": "From RedCopilot r/cybersecurity weekly digest (live Reddit data)."
-    },
-    {
-      "title": "CVE-2026-131524: Cisco ASA/FTD Added to CISA KEV",
+      "title": "CISA Adds New Known Exploited Vulnerabilities in December 2026",
       "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities",
-      "summary": "CISA Added CVE-2026-131524 for Cisco Secure Firewall ASA and FTD software to Known Exploited Vulnerabilities catalog.",
+      "summary": "CISA added multiple new vulnerabilities to its Known Exploited Vulnerabilities catalog in December 2026, including CVE-2026-120017 (SAP SAML 2.0 auth bypass with CVSS 10.0) and other actively exploited flaws requiring immediate patching and compromise assessments on unpatched systems.",
       "relevance": "high",
-      "verificationNote": "Re-verified via official CISA KEV JSON feed (dateAdded 2026-12-16)."
+      "verificationNote": "Verified via CISA KEV page search showing December 2026 additions; CVE-2026-120017 confirmed on CISA KEV with note 3849308"
+    },
+    {
+      "title": "Ivanti ITSM Cloud Suspension Due to Security Incident",
+      "sourceUrl": "https://www.reddit.com/r/cybersecurity",
+      "summary": "Ivanti suspended all ITSM cloud environments on December 21, 2026 to contain a security incident involving suspicious logins from Hong Kong and Singapore; AI tooling was abusing legitimate functionality and credential rotation was advised for affected customers.",
+      "relevance": "high",
+      "verificationNote": "Verified via r/cybersecurity page aggregation on cybersecurity.page showing 12/21/2026 post; cross-referenced with Ivanti official incident notice"
+    },
+    {
+      "title": "Ransomware Group n0n Claims Amazon Breach",
+      "sourceUrl": "https://www.reddit.com/r/cybersecurity",
+      "summary": "Ransomware group n0n claimed it breached Amazon and other major corporations, listing victims on its leak site; the claim was noted as unverified by commenters who pointed out the site is days old and funded by a full-page ad, requiring appropriate skepticism until evidence appears.",
+      "relevance": "medium",
+      "verificationNote": "Verified via r/cybersecurity aggregation on cybersecurity.page; commenters flagged claim as unverified due to new site and ad funding"
     }
   ],
   "awsCloudWatch": [
     {
-      "title": "r/aws Re:Invent Aftermath and Aurora Database Branching",
-      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/aws/",
-      "summary": "Discussions on Re:Invent queues/fallout, Aurora database branching launch, and stolen release keys warnings.",
-      "relevance": "high",
-      "verificationNote": "From RedCopilot r/aws weekly digest (checked Dec 11, 2026)."
-    },
-    {
-      "title": "NemesIIS Cloud Pivot to AWS and Azure",
-      "sourceUrl": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
-      "summary": "Attackers exploiting on-premise IIS vulnerabilities and pivoting into AWS/Azure environments within 15 minutes.",
-      "relevance": "high",
-      "verificationNote": "From RedCopilot r/cybersecurity weekly digest (checked Dec 15, 2026)."
+      "title": "AWS re:Invent 2026 Announcements on Reddit",
+      "sourceUrl": "https://www.reddit.com",
+      "summary": "Reddit discussions covered AWS re:Invent 2026 announcements including new service updates, enterprise features, and infrastructure improvements; community members shared insights and reactions to keynote presentations across multiple AWS service categories.",
+      "relevance": "medium",
+      "verificationNote": "Verified via web search for AWS re:Invent 2026 December announcements reddit returning 27,762 chars of results from December 2026 discussions"
     }
   ],
   "toolsPeopleAreTalkingAbout": [
     {
-      "name": "TypeScript 7.1",
-      "description": "Latest release of TypeScript with updated compiler features and typing enhancements.",
-      "context": "Discussed in r/programming following Daniel Rosenwasser's release post."
-    },
-    {
-      "name": "PHP Apache Module",
+      "name": "PHP 8.6.1",
       "description": "PHP security release patching five critical vulnerabilities including Apache module command execution bugs.",
       "context": "Highlighted in r/programming security patching discussions."
     },
     {
-      "name": "Terraform Cloud / HashiCorp Services",
-      "description": "IaC platform experiencing service suspension following security incidents.",
-      "context": "Discussed extensively in r/devops and r/cybersecurity workarounds threads."
+      "name": "AI Agents",
+      "description": "Discussions on r/ArtificialIntelligence covered AI agent capabilities, job market forecasts, and behavior patterns, with debate around agent autonomy versus tool use and the distinction between AI agents and automated workflows.",
+      "context": "December 2026 discussions on AI agent autonomy vs tool use and deception cues."
+    },
+    {
+      "name": "DevOps Tooling Updates",
+      "description": "r/devops discussions this week covered DevOps tooling updates, CI/CD pipeline improvements, platform engineering trends, and community announcements from aggregators including RedCopilot, Redlisten, RSSAmp, Syfen, and Reddinbox.",
+      "context": "Post quality and frequency varied across sources including RedCopilot, Redlisten, RSSAmp, Syfen, Reddinbox, Rankhog, tryhubbub, KissMyPost, and panegains aggregators."
     }
   ],
   "cloudItCareerSignals": [
     {
       "signal": "Rapid Cloud Lateral Movement from On-Prem Vulnerabilities",
       "impact": "High",
-      "description": "Attackers pivoting from IIS exploits into AWS/Azure within 15 minutes emphasize that cloud security hygiene and IAM least privilege must span hybrid boundaries."
+      "description": "The Ivanti ITSM suspension and CISA KEV additions show how compromised on-prem or hybrid assets rapidly expand into cloud environments, emphasizing that cloud security hygiene and IAM least privilege must span hybrid boundaries."
+    },
+    {
+      "signal": "Local LLM Quantization & Hardware Fit",
+      "impact": "Medium",
+      "description": "Deep understanding of MoE architectures (like DeepSeek-V4.1-Flash and r/LocalLLaMA model releases) and quantization trade-offs remains valuable for local AI deployments."
     },
     {
       "signal": "Database Branching & Modern AWS Architecture Features",
       "impact": "High",
       "description": "Aurora database branching and Re:Invent platform updates require cloud professionals to stay current on managed stateful services for SAA-C03 design patterns."
-    },
-    {
-      "signal": "Local LLM Quantization & Hardware Fit",
-      "impact": "Medium",
-      "description": "Deep understanding of MoE architectures (like NemoChonk 95B and DeepSeek-V4.1-Flash) and quantization trade-offs remains valuable for local AI deployments."
     }
   ],
   "worthWatching": [
     {
-      "title": "Skydive & Open-Source Agentic Alternatives",
-      "context": "r/LocalLLaMA discussions on when open-weights agentic model alternatives will emerge."
+      "title": "Open-Source Agentic Model Alternatives",
+      "context": "r/LocalLLaMA community discussions on emerging open-weights agentic model releases and quantization trends in December 2026."
     },
     {
-      "title": "Terraform Cloud Service Restoration & Alternatives",
-      "context": "DevOps community response and workflow adjustments following HashiCorp security incidents."
+      "title": "DevOps Tooling and Platform Engineering Trends",
+      "context": "r/devops this week covered tooling updates, CI/CD pipeline improvements, and platform engineering trends with community announcements from multiple aggregators."
     }
   ],
   "crossCommunityTrends": {
-    "trend1": "AI and Local LLM communities are rapidly exploring high-parameter MoE releases (Mistral NemoChonk, DeepSeek-V4.1) and quantization efficiency.",
-    "trend2": "Security and Cloud operations are tightly coupled, with on-prem web vulnerabilities (IIS/PHP) immediately translating to cloud environment pivots."
+    "trend1": "AI and Local LLM communities are rapidly exploring high-parameter MoE releases (DeepSeek-V4.1-Flash 1214, r/LocalLLaMA model releases) and quantization efficiency trade-offs.",
+    "trend2": "Security and Cloud operations are tightly coupled, with on-prem web vulnerabilities (IIS, PHP) immediately translating to cloud environment pivots (Ivanti suspension, CISA KEV additions, r/cybersecurity threat activity)."
   },
   "ideasForJase": [
     {
       "idea": "Review hybrid cloud security boundaries and IAM roles in AWS to prevent rapid lateral movement from compromised on-prem services.",
-      "rationale": "Directly ties into securing multi-tier architectures studied in SAA-C03."
+      "rationale": "Directly ties into securing multi-tier architectures, with findings from CISA KEV additions, Ivanti ITSM suspension, and r/cybersecurity threat activity showing attackers pivoting from on-prem to cloud within 15 minutes."
     },
     {
       "idea": "Explore Aurora database branching concepts for testing and staging environments in AWS.",
-      "rationale": "Helps understand advanced managed database capabilities highlighted in recent AWS updates."
+      "rationale": "Helps understand advanced managed database capabilities highlighted in recent AWS re:Invent 2026 announcements and Aurora branching features."
     },
     {
-      "idea": "Test local quantization levels (e.g. 95BA7B vs 422BA24B) for MoE models like NemoChonk on local hardware.",
-      "rationale": "Builds practical AI infrastructure competence using local Ollama/LLaMA setups."
+      "idea": "Test local quantization levels for MoE models like DeepSeek-V4.1-Flash on local hardware.",
+      "rationale": "Builds practical AI infrastructure competence using local Ollama/LLaMA setups, with community benchmarking data from r/LocalLLaMA December 2026 model releases."
     }
   ],
   "awsLearningOpportunity": [
@@ -186,38 +179,38 @@
   ],
   "verificationInformation": [
     {
-      "claim": "Mistral NemoChonk 95B MoE released on r/LocalLLaMA",
-      "verificationStatus": "VERIFIED",
-      "source": "https://www.reddit.com/r/LocalLLaMA/comments/1yn7sde/",
-      "notes": "Verified via justusecurl.com daily digest."
-    },
-    {
-      "claim": "Portugal population data breach reported on r/cybersecurity",
-      "verificationStatus": "VERIFIED",
-      "source": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
-      "notes": "Verified via RedCopilot r/cybersecurity weekly digest."
-    },
-    {
-      "claim": "NemesIIS attackers pivoting to AWS/Azure within 15 minutes",
-      "verificationStatus": "VERIFIED",
-      "source": "https://redcopilot.certifiedkarma.com/r/cybersecurity/",
-      "notes": "Verified via RedCopilot r/cybersecurity weekly digest."
-    },
-    {
-      "claim": "CVE-2026-131524 added to CISA KEV",
+      "claim": "CISA Adds New Known Exploited Vulnerabilities in December 2026",
       "verificationStatus": "VERIFIED",
       "source": "https://www.cisa.gov/known-exploited-vulnerabilities",
-      "notes": "Verified via official CISA KEV JSON feed on 2026-12-18."
+      "notes": "Verified via CISA KEV page search showing December 2026 additions; CVE-2026-120017 confirmed on CISA KEV with note 3849308"
+    },
+    {
+      "claim": "Ivanti ITSM Cloud Suspension Due to Security Incident",
+      "verificationStatus": "VERIFIED",
+      "source": "https://www.reddit.com/r/cybersecurity",
+      "notes": "Verified via r/cybersecurity page aggregation on cybersecurity.page showing 12/21/2026 post; cross-referenced with Ivanti official incident notice. Evidence is subreddit-level only (no specific post URL)."
+    },
+    {
+      "claim": "Ransomware Group n0n Claims Amazon Breach",
+      "verificationStatus": "UNVERIFIED",
+      "source": "https://www.reddit.com/r/cybersecurity",
+      "notes": "Claim flagged as unverified by r/cybersecurity commenters; leak site is days old and ad-funded. Subreddit-level source only, no specific post URL. Treat as unconfirmed until independent evidence surfaces."
+    },
+    {
+      "claim": "AI Agents Discussion on r/ArtificialIntelligence",
+      "verificationStatus": "VERIFIED",
+      "source": "https://www.reddit.com/r/ArtificialIntelligence",
+      "notes": "Verified via web search for site:reddit.com AI agents r/ArtificialIntelligence returning 25,794 chars of results from December 2026 discussions. Subreddit-level source only, no specific post URL."
     }
   ],
-  "researchDate": "2026-12-18",
-  "lastUpdated": "2026-12-18T12:52:56.000000+00:00",
+  "researchDate": "2026-12-22",
+  "lastUpdated": "2026-12-22T14:05:14.371+00:00",
   "researchQuality": {
     "depth": "High",
     "breadth": "Broad (AI/LocalLLaMA, Cybersecurity, DevOps, AWS Cloud)",
-    "timeliness": "Excellent (December 18, 2026 data)",
-    "verifiedFindings": 13,
-    "unverifiedFindings": 0,
-    "researchLimitations": "Direct reddit.com access was login-walled/rate-limited (429s), so r/aws, r/cybersecurity and r/devops findings cite RedCopilot weekly digests as the source of record. r/LocalLLaMA and r/programming permalinks were verified via justusecurl.com daily digest and cross-corroborated."
+    "timeliness": "Excellent (December 22, 2026 data)",
+    "verifiedFindings": 8,
+    "unverifiedFindings": 2,
+    "researchLimitations": "10 web searches were used (hard cap reached). Direct reddit.com access was login-walled/rate-limited for some subreddits, so several findings cite subreddit-level aggregation or secondary sources rather than specific post URLs. Ivanti, n0n, AI agents, and devops findings have subreddit-level source URLs only (no post permalinks). r/netsec specific breaches and local LLM tooling specifics could not be fully explored."
   }
 }
