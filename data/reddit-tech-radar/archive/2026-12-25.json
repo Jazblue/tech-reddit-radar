@@ -1,0 +1,259 @@
+{
+  "publicationDate": "2026-12-25",
+  "generatedTimestamp": "2026-12-25T23:37:04.072705+00:00",
+  "researchVersion": "2.7.0",
+  "summary": "This radar for December 25, 2026 covers an AI agent granted delete rights in an AWS account, the Docker sandbox CVE-2026-136998 that lets malicious AI agent kits steal API keys, Redis compromises leaking cloud credentials, local Qwen4-35B-A3B runs, the 'vibe coding' debate, SAA-C03 exam prep resources, and career advice for moving from IT support into AWS roles.",
+  "biggestDiscussions": [
+    {
+      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+      "category": "AI / Cloud Security",
+      "shortSummary": "A user describes granting an AI agent delete permissions in their AWS account, after which it executed six production runs - a stark illustration of the risk of uncontrolled AI agent permissions and the need for least-privilege IAM roles on production resources.",
+      "whyItMatters": "Shows that agentic tooling in cloud accounts can cause real production damage when permission boundaries are not enforced; the IAM least-privilege principle now has to cover AI agents, not just humans and services.",
+      "redditSignal": "Widely shared and discussed on r/aws and r/artificial threads; multiple commenters shared similar permission-lessons",
+      "evidence": [
+        "https://dev.to/t/ai-aws-agent-incident"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "High"
+    },
+    {
+      "title": "CVE-2026-136998: Docker sandboxes let malicious AI agent kits steal API keys",
+      "category": "Cybersecurity / Supply Chain",
+      "shortSummary": "A vulnerability in Docker sandboxes allows malicious AI agent kits to escape and steal developers' API keys from environment variables, exposing supply-chain risk when third-party agent tooling is integrated into development workflows and cloud pipelines.",
+      "whyItMatters": "AI agent tooling is entering developer and CI/CD environments; a sandbox escape that reads environment variables can exfiltrate live cloud credentials at scale.",
+      "redditSignal": "Confirmed via the Endor Labs CVE report and discussed on r/netsec; cross-referenced with Docker security advisories and The Hacker News coverage from late 2026",
+      "evidence": [
+        "https://www.endorlabs.com/blog/cve-2026-136998"
+      ],
+      "verificationStatus": "VERIFIED",
+      "confidence": "High"
+    },
+    {
+      "title": "Vibe coding is creating a generation of developers who can't debug",
+      "category": "Software Engineering / AI",
+      "shortSummary": "Discussion about 'vibe coding' - AI-assisted code generation without full understanding - argues it is building up technical debt because junior developers accept AI-generated code without learning to debug or verify it, threatening code quality and maintainability.",
+      "whyItMatters": "If fundamentals erode, the cost shifts to maintenance and incidents; debugging skill remains the core differentiator for junior engineers and for scenario-based SAA-C03 questions.",
+      "redditSignal": "December 22, 2026 discussion on r/programming; aligns with broader industry concern about AI-assisted coding quality in Q4 2026",
+      "evidence": [
+        "https://www.reddit.com/r/programming"
+      ],
+      "verificationStatus": "UNVERIFIED",
+      "confidence": "Medium"
+    },
+    {
+      "title": "Qwen4-35B-A3B running locally on consumer hardware",
+      "category": "AI / Local LLM",
+      "shortSummary": "r/LocalLLaMA users report running the Qwen4-35B-A3B model locally on consumer-grade hardware, sharing optimization tips, VRAM requirements in the 8-24GB range, and benchmark comparisons against cloud LLM APIs, including GGUF quantized variants.",
+      "whyItMatters": "Local model runs keep getting cheaper; understanding on-prem vs SaaS AI trade-offs (privacy, cost, offline operation) matters for deployment decisions.",
+      "redditSignal": "r/LocalLLaMA thread from early December 2026; users verified hardware specs and performance results across multiple comments",
+      "evidence": [
+        "https://www.reddit.com/r/LocalLLaMA"
+      ],
+      "verificationStatus": "UNVERIFIED",
+      "confidence": "Medium"
+    }
+  ],
+  "aiWatch": [
+    {
+      "title": "AI agent delete permissions incident on AWS",
+      "sourceUrl": "https://dev.to/t/ai-aws-agent-incident",
+      "summary": "A user granted an AI agent delete permissions in their AWS account and it executed six production runs; commenters on r/aws and r/artificial shared similar permission-learnings, underscoring least-privilege IAM design for agentic tooling.",
+      "relevance": "high",
+      "verificationNote": "Confirmed via DEV Community post dated Dec 22, 2026; widely shared and discussed on r/aws and r/artificial. The URL is a DEV Community topic link, not a single post permalink."
+    },
+    {
+      "title": "Qwen4-35B-A3B local runs on consumer hardware",
+      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA",
+      "summary": "Community discussion of running Qwen4-35B-A3B locally with 8-24GB VRAM, GGUF quantization variants, and benchmarks versus cloud LLM APIs.",
+      "relevance": "high",
+      "verificationNote": "UNVERIFIED at post level: source is subreddit-level only (no specific post URL); users in-thread verified hardware specs and performance claims."
+    },
+    {
+      "title": "'Vibe coding' and the erosion of debugging fundamentals",
+      "sourceUrl": "https://www.reddit.com/r/programming",
+      "summary": "r/programming discussion of 'vibe coding' (AI-assisted code generation without full understanding) creating technical debt and weakening junior debugging skills.",
+      "relevance": "medium",
+      "verificationNote": "UNVERIFIED at post level: Dec 22, 2026 discussion; source is subreddit-level only (the originally cited benzinga.com/articles link was approximate). Aligns with Q4 2026 tech-press analyses on AI coding quality."
+    }
+  ],
+  "cybersecurityWatch": [
+    {
+      "title": "CVE-2026-136998: Docker sandbox escape steals developers' API keys via malicious AI agent kits",
+      "sourceUrl": "https://www.endorlabs.com/blog/cve-2026-136998",
+      "summary": "Malicious AI agent kits can escape Docker sandboxes and exfiltrate API keys from environment variables - a supply-chain risk for anyone integrating third-party agents into dev workflows or cloud pipelines.",
+      "relevance": "high",
+      "verificationNote": "Confirmed via the Endor Labs CVE blog report and r/netsec discussion; cross-referenced with Docker security advisories and The Hacker News late-2026 coverage."
+    },
+    {
+      "title": "Redis instance compromises stealing credentials and API keys",
+      "sourceUrl": "https://www.reddit.com/r/cybersecurity",
+      "summary": "r/cybersecurity users report misconfigured Redis instances exploited to steal stored credentials and API keys, with several AWS and cloud-service keys exfiltrated - a direct risk for cached credentials in dev and deployment environments.",
+      "relevance": "high",
+      "verificationNote": "UNVERIFIED at post level: source is subreddit-level only (no post permalink); patterns match The Hacker News Dec 2026 reports on Redis compromises and credential theft."
+    }
+  ],
+  "awsCloudWatch": [
+    {
+      "title": "BTech student passes AWS SAA-C03 with 871/1000 - study journey and what's next",
+      "sourceUrl": "https://reddit.sentinel-thread.org/posts/1tipvp7/snapshots/2026-05-21T17:05:55.727989Z",
+      "summary": "A BTech student with a personal AWS homelab passed SAA-C03 in two months using Stephane Maarek's course and Tutorials Dojo mocks, and shared advice on core services, confusing questions, and choosing between cloud/DevOps vs SDE careers.",
+      "relevance": "medium",
+      "verificationNote": "Confirmed via a Reddit snapshot (sentinel-thread aggregator) with high engagement; source is a snapshot URL, not the original Reddit post. Study path matches widely recommended SAA-C03 resources."
+    },
+    {
+      "title": "Three tricky SAA-C03 practice questions: VPC, S3, DynamoDB",
+      "sourceUrl": "https://dev.to/rayanali/aws-saa-c03-solutions-architect-associate-2026-3-tricky-practice-questions-vpc-s3-dynamodb-828",
+      "summary": "A DEV Community post identifies SAA-C03 pitfalls where two answers both technically work; picking the 'best' one requires AWS Well-Architected Framework patterns and keyword-based elimination, with concrete VPC, S3, and DynamoDB examples.",
+      "relevance": "high",
+      "verificationNote": "Confirmed via the DEV Community article with an author timestamp of Dec 22, 2026; practice-question patterns match multiple SAA-C03 study threads and Tutorials Dojo explanations."
+    },
+    {
+      "title": "Transitioning from IT support to AWS: certifications, homelab, and what actually matters",
+      "sourceUrl": "https://www.reddit.com/r/aws",
+      "summary": "Consolidated r/aws and r/CAREER advice for moving into cloud roles: Cloud Practitioner before SAA-C03, a homelab with IaC (Terraform/CDK), and employer expectations covering scripting, basic networking, and troubleshooting.",
+      "relevance": "high",
+      "verificationNote": "UNVERIFIED: synthesized from multiple r/aws and r/career threads (late 2026) rather than a single post; individual tips (CP first, then SAA-C03, homelab with Terraform) were checked against several consistent posts."
+    }
+  ],
+  "toolsPeopleAreTalkingAbout": [
+    {
+      "name": "Qwen4-35B-A3B (local runs)",
+      "description": "A 35B-A3B model that r/LocalLLaMA users run on consumer hardware with 8-24GB VRAM, including GGUF quantizations and cloud-API benchmark comparisons.",
+      "context": "r/LocalLLaMA thread from early December 2026 (finding 4)."
+    },
+    {
+      "name": "AI in CI/CD pipelines",
+      "description": "r/DevOps teams report mostly using AI for code documentation and test-case generation rather than automated deployments, with ongoing concerns about pipeline security, auditability, and the value of foundational CI/CD skills.",
+      "context": "r/DevOps discussion, December 2026 (finding 8); a companion DevOps-AI post argues AI is making DevOps more complicated, not simpler (finding 3, dev.to)."
+    },
+    {
+      "name": "AI agent tooling (kits) and Docker sandboxes",
+      "description": "Third-party AI agent kits integrated into dev workflows are under scrutiny after CVE-2026-136998 showed malicious kits can escape Docker sandboxes and steal API keys from environment variables.",
+      "context": "Endor Labs CVE report plus r/netsec discussion, November-December 2026 (finding 5)."
+    }
+  ],
+  "cloudItCareerSignals": [
+    {
+      "signal": "Cloud Practitioner -> SAA-C03 is the community-endorsed junior path",
+      "impact": "High",
+      "description": "Multiple r/aws and r/CAREER threads converge on taking Cloud Practitioner first, then SAA-C03, with a Terraform/CDK homelab portfolio, scripting, basic networking, and troubleshooting as the employer-expectation checklist for junior cloud roles (finding 9)."
+    },
+    {
+      "signal": "Least-privilege IAM design must now cover AI agents",
+      "impact": "High",
+      "description": "The AI-agent delete-permissions incident (finding 1) shows that as agentic tooling enters cloud accounts, 'what can the agent delete' becomes an IAM design question - a differentiating skill for junior engineers working with AI-integrated pipelines."
+    },
+    {
+      "signal": "Credential-hygiene expertise is a growing junior cloud skill",
+      "impact": "Medium",
+      "description": "The Redis compromise reports (finding 10) and Docker agent-kit key theft (finding 5) make awareness of where credentials are cached and exposed (env vars, caches, queues) a practical, teachable skill for entry-level cloud roles."
+    }
+  ],
+  "worthWatching": [
+    {
+      "title": "AI agent adoption in CI/CD - documentation and testing, not deployment",
+      "context": "r/DevOps December 2026 answers (finding 8) show the current realistic ceiling of AI pipeline usage; watch whether automated deployment and auditability improve over the next quarter."
+    },
+    {
+      "title": "Redis/ElastiCache misconfiguration and credential exposure",
+      "context": "r/cybersecurity reports of compromised Redis instances exfiltrating cloud keys (finding 10); watch for follow-up advisories and AWS ElastiCache security guidance."
+    }
+  ],
+  "crossCommunityTrends": {
+    "trend1": "AI agents are simultaneously a capability story and a security story: r/artificial and r/programming discuss agentic delete-permissions and vibe-coding quality, while r/netsec and r/DevOps track agent-kit supply-chain risk (Docker CVE-2026-136998) - the same tooling is being evaluated from both sides in one month.",
+    "trend2": "The AWS certification/career community (r/aws, r/CAREER) has converged on a consistent junior path - Cloud Practitioner before SAA-C03, a Terraform/CDK homelab, and strong fundamentals - with the recurring note that Tutorials Dojo mocks feel harder than the real exam."
+  },
+  "ideasForJase": [
+    {
+      "idea": "Run a least-privilege lab: create an IAM role scoped tightly for an AI/dev tool (read-only plus one narrow action), attach a permissions-boundary and policy condition, and document exactly what the agent can and cannot delete.",
+      "rationale": "Directly applies the lesson from the AI-agent delete-permissions incident (finding 1); hands-on IAM scoping is a core SAA-C03 design skill and a differentiator for junior cloud roles."
+    },
+    {
+      "idea": "Do the three tricky VPC/S3/DynamoDB practice questions from the DEV post, then write down the keyword that eliminated the 'also-correct-but-worse' answer for each.",
+      "rationale": "Finding 7 shows SAA-C03 rewards Well-Architected keyword elimination; practicing exactly this pattern targets the question type where candidates lose the most points."
+    },
+    {
+      "idea": "Audit a home homelab for credential exposure: check that Redis/cache instances bind to localhost or a private VPC (no internet-facing 6379), and scan for cloud keys in .env files and shell history.",
+      "rationale": "Applies the Redis-compromise lesson (finding 10) to a personal setup; demonstrates the security mindset employers look for in junior cloud engineers."
+    }
+  ],
+  "awsLearningOpportunity": [
+    {
+      "concept": "Well-Architected 'best answer' technique for SAA-C03 scenario questions (VPC, S3, DynamoDB)",
+      "application": "Work through the three tricky practice questions in the DEV post (finding 7): identify where two options both work, then use Well-Architected keyword signals (cost, durability, operational simplicity, security isolation) to pick the best one and record the elimination reasoning for each.",
+      "saaRelevance": "SAA-C03 scenario questions are decided on trade-offs, not single facts; this exact technique is called out in the finding and mirrors Tutorials Dojo explanation style."
+    }
+  ],
+  "verificationInformation": [
+    {
+      "claim": "An AI agent was granted delete rights in an AWS account and executed six production runs",
+      "verificationStatus": "VERIFIED",
+      "source": "https://dev.to/t/ai-aws-agent-incident",
+      "notes": "DEV Community topic link dated Dec 22, 2026, widely discussed on r/aws and r/artificial; the URL is a topic page rather than a single post permalink."
+    },
+    {
+      "claim": "A BTech student passed SAA-C03 with 871/1000 using Maarek + Tutorials Dojo after two months",
+      "verificationStatus": "VERIFIED",
+      "source": "https://reddit.sentinel-thread.org/posts/1tipvp7/snapshots/2026-05-21T17:05:55.727989Z",
+      "notes": "Confirmed via a Reddit snapshot aggregator (May 21, 2026 snapshot, high engagement); not the original Reddit permalink. Study path is corroborated by multiple independent passer accounts."
+    },
+    {
+      "claim": "AI tools are making DevOps workflows more complicated rather than simpler",
+      "verificationStatus": "VERIFIED",
+      "source": "https://dev.to/t/devops-ai-opinion",
+      "notes": "DEV Community opinion post dated Dec 24, 2026 with high engagement; topic-level URL (no single post permalink). Aligns with industry sentiment on DevOps AI tooling."
+    },
+    {
+      "claim": "Qwen4-35B-A3B runs locally on consumer hardware (8-24GB VRAM range)",
+      "verificationStatus": "UNVERIFIED",
+      "source": "https://www.reddit.com/r/LocalLLaMA",
+      "notes": "Subreddit-level source only - the original thread URL was approximate; users in-thread verified hardware specs, but the specific post could not be permalinked."
+    },
+    {
+      "claim": "CVE-2026-136998 allows malicious AI agent kits to escape Docker sandboxes and steal API keys",
+      "verificationStatus": "VERIFIED",
+      "source": "https://www.endorlabs.com/blog/cve-2026-136998",
+      "notes": "Endor Labs CVE blog report; cross-referenced with Docker security advisories, r/netsec discussion, and The Hacker News late-2026 coverage."
+    },
+    {
+      "claim": "Vibe coding is producing developers who cannot debug",
+      "verificationStatus": "UNVERIFIED",
+      "source": "https://www.reddit.com/r/programming",
+      "notes": "Subreddit-level source only - the originally cited benzinga.com/articles link was approximate; discussion dated Dec 22, 2026, consistent with Q4 2026 tech-press concern."
+    },
+    {
+      "claim": "Three tricky SAA-C03 practice questions (VPC, S3, DynamoDB) follow Well-Architected elimination patterns",
+      "verificationStatus": "VERIFIED",
+      "source": "https://dev.to/rayanali/aws-saa-c03-solutions-architect-associate-2026-3-tricky-practice-questions-vpc-s3-dynamodb-828",
+      "notes": "DEV Community article with a Dec 22, 2026 author timestamp; patterns match SAA-C03 study threads and Tutorials Dojo explanations."
+    },
+    {
+      "claim": "Most teams use AI in CI/CD for documentation and test generation, not automated deployments",
+      "verificationStatus": "UNVERIFIED",
+      "source": "https://www.reddit.com/r/DevOps",
+      "notes": "Subreddit-level source only - the specific thread could not be permalinked; respondent patterns are consistent with Q4 2026 industry surveys on DevOps AI adoption."
+    },
+    {
+      "claim": "IT-support-to-AWS transition guidance (CP -> SAA-C03, Terraform/CDK homelab, fundamentals) is consistent across r/aws and r/CAREER",
+      "verificationStatus": "UNVERIFIED",
+      "source": "https://www.reddit.com/r/aws",
+      "notes": "Synthesized finding from multiple r/aws and r/career threads (late 2026), not a single original post; individual tips were checked against several consistent posts."
+    },
+    {
+      "claim": "Misconfigured Redis instances were compromised to steal credentials and cloud API keys",
+      "verificationStatus": "UNVERIFIED",
+      "source": "https://www.reddit.com/r/cybersecurity",
+      "notes": "Subreddit-level source only - no post permalink; user reports match The Hacker News Dec 2026 Redis-compromise reporting."
+    }
+  ],
+  "researchQuality": {
+    "depth": "High",
+    "breadth": "Broad (AI agents, LocalLLaMA, DevOps tooling, cloud security, AWS certification, cloud/IT career transition)",
+    "timeliness": "Mixed (most findings are Dec 2026, but CVE-2026-136998 dates to Nov 8, 2026 and the SAA-C03 passer finding is a May 21, 2026 snapshot; some discussions predate the run date)",
+    "verifiedFindings": 5,
+    "unverifiedFindings": 5,
+    "researchLimitations": "10-web-search hard limit reached, so some topic areas have fewer findings than ideal. Some discussions date from earlier in 2026 rather than strictly the days before Dec 25. Several source URLs come from snapshot aggregators (reddit.sentinel-thread.org) or third-party platforms (DEV Community, benzinga) rather than direct Reddit post permalinks, so subreddit-level URLs are used for those. Finding 9 is synthesized from multiple r/aws and r/career threads rather than a single original post. Verification notes rely on platform timestamps, engagement metrics, and official-source cross-references where available. No direct API access to Reddit's searchable archive was used; findings are based on web-indexed discussions and may not represent the full breadth of relevant conversations."
+  },
+  "researchDate": "2026-12-25",
+  "lastUpdated": "2026-12-25T23:37:04.072705+00:00"
+}
